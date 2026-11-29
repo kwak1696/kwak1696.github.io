@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-11-29T10:07:58.974474+00:00",
+  "prepared_by": "/root/web_videos",
+  "transformation": {
+    "video_codec": "libx264",
+    "width": "min(960,original_width)",
+    "height": "proportional_even",
+    "crf": 31,
+    "preset": "fast",
+    "maxrate": "400k",
+    "bufsize": "800k",
+    "pixel_format": "yuv420p",
+    "movflags": "+faststart",
+    "frame_or_content_cropping": true,
+    "crop_applies_to_courses": [
+      "A",
+      "B"
+    ],
+    "pipeline_note": "Base web compression settings above describe the initial derivatives. Public A/B additionally use the public_media_revision settings and viewport crop; C/D remain unchanged."
+  },
+  "notes": [
+    "Full original final-edited videos are preserved without timeline cuts.",
+    "These are historical Naver street-view references; signs and current lane instructions are not established by transcoding.",
+    "A includes exploration/restart scenes; B/C/D retain omitted-turn labels and D reuses the B shared segment."
+  ],
+  "videos": [
+    {
+      "course": "A",
+      "original_filename": "A코스-크롬화면.mp4",
+      "web_path": "../videos/roadview-A.mp4",
+      "original_duration_seconds": 435.333333,
+      "duration_seconds": 435.333333,
+      "duration_delta_seconds": 0.0,
+      "size_bytes": 21139252,
+      "size_mib": 20.16,
+      "sha256": "d4eb33b2a4c4c3aa610af543c365b9fefd011978d64cdc6659cdeed49087161b",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 456,
+          "pix_fmt": "yuv420p"
+        }
+      ],
+      "faststart_verified": true,
+      "full_duration_preserved": true,
+      "full_frame_preserved": false,
+      "audio_note": "All four original final roadviews have no audio stream.",
+      "public_derivative_input_sha256": "b61df07ab23c7e297bf0543179a1b7568c4367f8a905a2529c48ef3756a9dacb",
+      "public_ui_crop_xyxy": [
+        0,
+        60,
+        960,
+        516
+      ],
+      "public_ui_crop_note": "Browser tabs/address/bookmarks and Windows taskbar removed. Complete timeline, roadview date/minimap preserved. A debugging banner may remain when present."
+    },
+    {
+      "course": "B",
+      "original_filename": "B코스-연결편집본.mp4",
+      "web_path": "../videos/roadview-B.mp4",
+      "original_duration_seconds": 371.866667,
+      "duration_seconds": 371.866667,
+      "duration_delta_seconds": 0.0,
+      "size_bytes": 18499440,
+      "size_mib": 17.64,
+      "sha256": "06cf6bceab448527009261fb416a981fb04c22a336c6b50f600323e31563466b",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 444,
+          "pix_fmt": "yuv420p"
+        }
+      ],
+      "faststart_verified": true,
+      "full_duration_preserved": true,
+      "full_frame_preserved": false,
+      "audio_note": "All four original final roadviews have no audio stream.",
+      "public_derivative_input_sha256": "ed3fe3994e0641f692198185fc88753f0cb5b8e48fe60008944f43a9f349c14b",
+      "public_ui_crop_xyxy": [
+        0,
+        72,
+        960,
+        516
+      ],
+      "public_ui_crop_note": "Browser tabs/address/bookmarks and Windows taskbar removed. Complete timeline, roadview date/minimap preserved. A debugging banner may remain when present."
+    },
+    {
+      "course": "C",
+      "original_filename": "C코스-연결편집본.mp4",
+      "web_path": "../videos/roadview-C.mp4",
+      "original_duration_seconds": 329.466667,
+      "duration_seconds": 329.466667,
+      "duration_delta_seconds": 0.0,
+      "size_bytes": 16510937,
+      "size_mib": 15.75,
+      "sha256": "fd4d28636efd3db63edd4f55859e683b9516146ccba5c037bd6919c74fbc343f",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 444,
+          "pix_fmt": "yuv420p"
+        }
+      ],
+      "faststart_verified": true,
+      "full_duration_preserved": true,
+      "full_frame_preserved": true,
+      "audio_note": "All four original final roadviews have no audio stream."
+    },
+    {
+      "course": "D",
+      "original_filename": "D코스-B공통구간-연결편집본.mp4",
+      "web_path": "../videos/roadview-D.mp4",
+      "original_duration_seconds": 350.866667,
+      "duration_seconds": 350.866667,
+      "duration_delta_seconds": 0.0,
+      "size_bytes": 17316205,
+      "size_mib": 16.51,
+      "sha256": "35bd28b096bee84342058e3db7ba5502091d317d357d891952d9ea413601f1e9",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 960,
+          "height": 444,
+          "pix_fmt": "yuv420p"
+        }
+      ],
+      "faststart_verified": true,
+      "full_duration_preserved": true,
+      "full_frame_preserved": true,
+      "audio_note": "All four original final roadviews have no audio stream."
+    }
+  ],
+  "public_media_revision": {
+    "prepared_on": "2026-11-29T10:25:29.446850+00:00",
+    "prepared_by": "/root/github_publish_review",
+    "operation": "Remove irrelevant browser UI only; no timeline cuts.",
+    "codec": "libx264",
+    "crf": 29,
+    "preset": "fast",
+    "maxrate": "400k",
+    "pixel_format": "yuv420p",
+    "movflags": "+faststart",
+    "crop_filters": {
+      "A": "crop=960:456:0:60",
+      "B": "crop=960:444:0:72"
+    },
+    "C_D_unchanged": true
+  }
+}

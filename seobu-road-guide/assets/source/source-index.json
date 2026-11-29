@@ -1,0 +1,288 @@
+{
+  "title": "서부학원 A-D 도로주행 HTML 가이드 참고자료",
+  "prepared_on": "2026-11-29",
+  "source_analysis_on": "2026-11-19",
+  "source_root_label": "2026-11-19/new-chat",
+  "policy": [
+    "Copied original texts retain historical dates and original relative links.",
+    "2020-11-09 course map; educational footage shows 2019-2020 dates; YouTube uploaded 2025-08-25.",
+    "Roadview captured 2026-11-19 but panorama shooting dates are historical, including 2024-10/11 and 2025-10.",
+    "No current lane, signal, speed, U-turn condition or exact stopping-point confirmation is implied.",
+    "Selected educational frames and course maps remain original copies. Public roadview posters A/B/D and embedded PDF photos use viewport crops that remove browser chrome/bookmarks/taskbars without changing the depicted road or generating content.",
+    "Public videos A/B remove browser chrome and taskbar, preserve the complete timeline and all originally available audio (none). A retains the non-sensitive debugging banner when present to avoid trimming the road viewport after it disappears. C/D videos were already viewport-only and are unchanged."
+  ],
+  "files": [
+    {
+      "original": "tmp/pdfs/course-A.jpg",
+      "copy": "images/map-A.jpg",
+      "bytes": 38818
+    },
+    {
+      "original": "tmp/pdfs/course-B.jpg",
+      "copy": "images/map-B.jpg",
+      "bytes": 55134
+    },
+    {
+      "original": "tmp/pdfs/course-C.jpg",
+      "copy": "images/map-C.jpg",
+      "bytes": 51733
+    },
+    {
+      "original": "tmp/pdfs/course-D.jpg",
+      "copy": "images/map-D.jpg",
+      "bytes": 56215
+    },
+    {
+      "original": "roadview/A-pdf-scene.jpg",
+      "copy": "images/hero-A.jpg",
+      "bytes": 87926
+    },
+    {
+      "original": "roadview/B-at100.jpg",
+      "copy": "images/hero-B.jpg",
+      "bytes": 202834
+    },
+    {
+      "original": "roadview/C-pdf-scene.jpg",
+      "copy": "images/hero-C.jpg",
+      "bytes": 77941
+    },
+    {
+      "original": "roadview/D-crop-check.jpg",
+      "copy": "images/hero-D.jpg",
+      "bytes": 110328
+    },
+    {
+      "original": "roadview/B-caption-282.jpg",
+      "copy": "images/B-bridge-caption-282.jpg",
+      "bytes": 94393
+    },
+    {
+      "original": "roadview/D-caption-308.jpg",
+      "copy": "images/D-bridge-caption-308.jpg",
+      "bytes": 89981
+    },
+    {
+      "original": "roadview/D-last-final.jpg",
+      "copy": "images/academy-entrance-roadview.jpg",
+      "bytes": 85106
+    },
+    {
+      "original": "서부학원-도로주행-상세분석.md",
+      "copy": "source/detailed-guide.md",
+      "bytes": 25548
+    },
+    {
+      "original": "서부학원-도로주행-영상대조분석.md",
+      "copy": "source/video-crosscheck.md",
+      "bytes": 16621
+    },
+    {
+      "original": "서부학원-도로주행-댓글검토.md",
+      "copy": "source/comment-review.md",
+      "bytes": 6804
+    },
+    {
+      "original": "roadview/route-plan.json",
+      "copy": "source/route-plan.json",
+      "bytes": 19919
+    },
+    {
+      "original": "videos/comments/comment-manifest.json",
+      "copy": "source/comment-manifest.json",
+      "bytes": 1785
+    },
+    {
+      "original": "roadview/C-편집검증.json",
+      "copy": "source/C-edit-verification.json",
+      "bytes": 4313
+    },
+    {
+      "original": "roadview/D-편집검증.json",
+      "copy": "source/D-edit-verification.json",
+      "bytes": 2326
+    },
+    {
+      "original": "output/pdf/서부학원-도로주행-A-D-사진포함-가이드.pdf",
+      "copy": "source/seobu-A-D-photo-guide.pdf",
+      "bytes": 1455791
+    },
+    {
+      "original": ".codex-attachments/cb535b9d-15a8-4f96-b864-9b98849078e6/183adb1a-4896-45bc-992f-0451c0ac3de6/3540.jpg",
+      "copy": "source/original-course-map.jpg",
+      "bytes": 85651
+    },
+    {
+      "original": "analysis-evidence/source-official-road.html",
+      "copy": "source/official-road-page-2026-11-19.html.txt",
+      "bytes": 29940
+    },
+    {
+      "original": "roadview/capture-index.json",
+      "copy": "source/capture-index.json",
+      "bytes": 27938
+    },
+    {
+      "original": "roadview/C-events.json",
+      "copy": "source/C-roadview-events.json",
+      "bytes": 7630
+    },
+    {
+      "original": "roadview/D-events.json",
+      "copy": "source/D-roadview-events.json",
+      "bytes": 2462
+    },
+    {
+      "original": "videos/A-video-analysis.md",
+      "copy": "source/A-video-analysis.md",
+      "bytes": 4855
+    },
+    {
+      "original": "videos/B-video-analysis.md",
+      "copy": "source/B-video-analysis.md",
+      "bytes": 7691
+    },
+    {
+      "original": "videos/C-video-analysis.md",
+      "copy": "source/C-video-analysis.md",
+      "bytes": 7186
+    },
+    {
+      "original": "videos/D-video-analysis.md",
+      "copy": "source/D-video-analysis.md",
+      "bytes": 7524
+    },
+    {
+      "original": "videos/frames-A/A-target-056.jpg",
+      "copy": "images/video-A-056.jpg",
+      "bytes": 305192
+    },
+    {
+      "original": "videos/frames-A/A-target-216.jpg",
+      "copy": "images/video-A-216.jpg",
+      "bytes": 277327
+    },
+    {
+      "original": "videos/frames-A/A-target-310.jpg",
+      "copy": "images/video-A-310.jpg",
+      "bytes": 317444
+    },
+    {
+      "original": "videos/frames-A/A-target-406.jpg",
+      "copy": "images/video-A-406.jpg",
+      "bytes": 294469
+    },
+    {
+      "original": "videos/frames-B/B-049.jpg",
+      "copy": "images/video-B-049.jpg",
+      "bytes": 273837
+    },
+    {
+      "original": "videos/frames-B/B-101.jpg",
+      "copy": "images/video-B-101.jpg",
+      "bytes": 212494
+    },
+    {
+      "original": "videos/frames-B/B-168.jpg",
+      "copy": "images/video-B-168.jpg",
+      "bytes": 181555
+    },
+    {
+      "original": "videos/frames-B/B-247.jpg",
+      "copy": "images/video-B-247.jpg",
+      "bytes": 245856
+    },
+    {
+      "original": "videos/frames-B/B-392.jpg",
+      "copy": "images/video-B-392.jpg",
+      "bytes": 290843
+    },
+    {
+      "original": "videos/frames-C/C-023s.jpg",
+      "copy": "images/video-C-023.jpg",
+      "bytes": 322478
+    },
+    {
+      "original": "videos/frames-C/C-140s.jpg",
+      "copy": "images/video-C-140.jpg",
+      "bytes": 230162
+    },
+    {
+      "original": "videos/frames-C/C-272s.jpg",
+      "copy": "images/video-C-272.jpg",
+      "bytes": 297719
+    },
+    {
+      "original": "videos/frames-C/C-317s.jpg",
+      "copy": "images/video-C-317.jpg",
+      "bytes": 251475
+    },
+    {
+      "original": "videos/frames-C/C-419s.jpg",
+      "copy": "images/video-C-419.jpg",
+      "bytes": 222823
+    },
+    {
+      "original": "videos/frames-D/D-detail-066.jpg",
+      "copy": "images/video-D-066.jpg",
+      "bytes": 184271
+    },
+    {
+      "original": "videos/frames-D/D-detail-118.jpg",
+      "copy": "images/video-D-118.jpg",
+      "bytes": 148666
+    },
+    {
+      "original": "videos/frames-D/D-detail-180.jpg",
+      "copy": "images/video-D-180.jpg",
+      "bytes": 206044
+    },
+    {
+      "original": "videos/frames-D/D-detail-272.jpg",
+      "copy": "images/video-D-272.jpg",
+      "bytes": 276371
+    },
+    {
+      "original": "videos/frames-D/D-detail-352.jpg",
+      "copy": "images/video-D-352.jpg",
+      "bytes": 272654
+    },
+    {
+      "original": "videos/frames-D/D-detail-434.jpg",
+      "copy": "images/video-D-434.jpg",
+      "bytes": 220378
+    }
+  ],
+  "public_media_revision": {
+    "prepared_on": "2026-11-29T10:25:29.446541+00:00",
+    "prepared_by": "/root/github_publish_review",
+    "poster_crop_boxes_xyxy": {
+      "images/hero-A.jpg": [
+        0,
+        90,
+        960,
+        516
+      ],
+      "images/hero-B.jpg": [
+        0,
+        144,
+        1920,
+        1032
+      ],
+      "images/hero-D.jpg": [
+        0,
+        96,
+        1280,
+        688
+      ]
+    },
+    "pdf_replaced_pages": [
+      9,
+      10,
+      12
+    ],
+    "pdf_page_count": 13,
+    "pdf_text_and_page_boxes_preserved": true,
+    "local_originals_unchanged": true
+  }
+}

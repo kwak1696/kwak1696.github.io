@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ko" id="html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1,maximum-scale=1,user-scalable=yes">
+<meta http-equiv="imagetoolbar" content="no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="description" content="김포중심에 있는 전문학원,1종대형면허 자체시험,김포전지역 셔틀운행">
+<meta property="og:type" content="website" />
+<meta property="og:image" content="http://westcar.wowweb.co.kr/images/og_westcar.jpg" />
+<meta property="og:image:width" content="600" />
+<meta property="og:image:height" content="314" />
+<meta property="og:title" content="서부자동차운전전문학원" />
+<meta name="naver-site-verification" content="1d9314a8ad84978d9566ad7a4ac879a1c3c5ff52" />
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-55HMNZMW');</script>
+<!-- End Google Tag Manager -->
+<title>서부자동차운전전문학원</title>
+<link rel="stylesheet" href="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/css/default.css?ver=161020">
+<!--[if lte IE 8]>
+<script src="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/js/html5.js"></script>
+<![endif]-->
+<script>
+// 자바스크립트에서 사용하는 전역변수 선언
+var g5_url       = "http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board";
+var g5_bbs_url   = "http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/bbs";
+var g5_is_member = "";
+var g5_is_admin  = "";
+var g5_is_mobile = "";
+var g5_bo_table  = "";
+var g5_sca       = "";
+var g5_editor    = "";
+var g5_cookie_domain = "";
+</script>
+
+<!-- Criteo 로더 파일 -->
+<script type="text/javascript" src="//dynamic.criteo.com/js/ld/ld.js?a=120518" async="true"></script>
+<!-- END Criteo 로더 파일 -->
+
+<script src="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/js/jquery-1.8.3.min.js"></script>
+<script src="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/js/jquery.menu.js?ver=161020"></script>
+<script src="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/js/common.js?ver=161020"></script>
+<script src="http://xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr/board/js/wrest.js?ver=161020"></script>
+</head>
+<body>
+<!-- 자체 css -->
+<link rel="stylesheet" type="text/css" href="/css/reset.css"/>
+<link rel="stylesheet" type="text/css" href="/css/common.css"/>
+<link rel="stylesheet" type="text/css" href="/css/sub_layout.css"/>
+
+<!-- 공통 js -->
+<!-- *주의* 위치변경시 바뀌면 에러발생 -->
+<script type="text/javascript" src="/js/jquery-1.8.3.min.js"></script>
+
+<!-- mobile left_togglemenu -->
+<script>
+ // open/close 상태로 변경하는 메서드
+ function setOpened() {
+  var html = document.getElementById("html");
+  var drawer = document.getElementById("drawer");
+  var blocker = document.getElementById("blocker");
+  html.classList.add("opened");
+  drawer.classList.add("opened");
+  blocker.classList.add("opened");
+ }
+ function removeOpened() {
+  if(location.hash != "#drawer"){
+   var html = document.getElementById("html");
+   var drawer = document.getElementById("drawer");
+   var blocker = document.getElementById("blocker");
+   html.classList.remove("opened");
+   drawer.classList.remove("opened");
+   blocker.classList.remove("opened");
+  }
+ }
+</script>
+<script src="/js/script_mobile.js"></script>
+
+<!-- 모바일용 스크롤시 GNB 변경 -->
+<script type="text/javascript">
+  $(function(){
+    var rollHeader = 100;
+	$(window).scroll(function() {
+      var scroll = getCurrentScroll();
+        if ( scroll >= rollHeader ) {
+		  $('#header-inner-m').addClass('roll');
+		}
+		else {
+		  $('#header-inner-m').removeClass('roll');
+		}
+	  });
+	function getCurrentScroll() {
+	  return window.pageYOffset || document.documentElement.scrollTop;
+	}
+  });
+</script>
+
+<!-- PC용 스크롤시 GNB 변경 -->
+<script type="text/javascript">
+  $(function(){
+    var rollHeader = 100;
+	$(window).scroll(function() {
+      var scroll = getCurrentScroll();
+        if ( scroll >= rollHeader ) {
+		  $('#header-inner').addClass('roll');
+		}
+		else {
+		  $('#header-inner').removeClass('roll');
+		}
+	  });
+	function getCurrentScroll() {
+	  return window.pageYOffset || document.documentElement.scrollTop;
+	}
+  });
+</script>
+
+<!-- PC Gnb 서브하위메뉴 펼쳐보이기 -->
+<script type="text/javascript">
+  $(function() {
+	$('.bars,.gnb > li').hover(function() {
+	  var bar = $('.bars');
+	  var subH = $(this).find('.sub').height();
+	  $(this).find('.sub-wrap').stop().animate({height:subH});
+	  var p = $(this).children();
+	  var offset = p.position();
+	   $('.bars').css({display:'block'}).stop().animate({left:offset.left},200)
+	},function() {
+	  $(this).find('.sub-wrap').stop().animate({height:'0'});
+	   $('.bars').css({display:'none'})
+	});
+  });
+</script>
+
+<!-- 하단 패밀리사이트 스크립트 -->
+<script type="text/javascript">
+$(function() {
+  $(".familysite > a").on("click",function(){
+	if( $(this).find("span").hasClass("open") ){
+	  $(this).find("span").removeClass("open").addClass("close").html("닫기");		
+	}else{
+	  $(this).find("span").removeClass("close").addClass("open").html("열기");		
+	}
+	  $(this).siblings().stop().slideToggle();			
+	  return false;			
+  });	
+});
+</script>
+
+<!-- 위로이동 Goto Top -->
+<script>
+  $(document).ready(function() {
+    $(window).scroll(function() {
+      if ($(this).scrollTop() > 200) {
+        $('.top').fadeIn();
+      } else {
+        $('.top').fadeOut();
+      }
+    });
+    $('.top').click(function() {
+      $('html, body').animate({ scrollTop : 0}, 400);
+      return false;
+    });
+
+  });
+</script>
+
+<div id="wrap">
+  
+  <!-- header -->
+  <div id="header">
+    
+    <!-- Mobile 헤더영역 header-inner-m -->
+    <section id="header-inner-m">
+      <div class="mo-gnb-wrap">
+        
+        <!-- Mobile 왼쪽 로고 -->
+		<!-- PC 및 Mobile 로고 공통적으로 사용 -->
+		<!-- 상단로고 파일등은 images 폴더(조각파일) 에서 확인하시고 FTP로 업로드해서 수정해 주시면 됩니다 -->
+        <div class="mobile-logo">
+          <h1><a href="/"><img src="/images/logo.png" alt="서부자동차운전전문학원" /></a></h1>
+        </div>
+	     	
+        <!-- Mobile 토글메뉴 오픈 버튼 -->
+        <div class="mo-togglelist">
+          <div class="mo-call"><a href="tel:031-989-9011"><img src="/images/mobile_call_btn.png" width="100%" alt="전화걸기" /></a></div>
+          <div class="drawer-toggle" onclick="setOpened()"><a href="#"><img src="/images/mobile_toggle_btn.png" width="100%" alt="모바일 전체메뉴" /></a></div>
+          </div>
+        </div>
+        
+        <!-- Mobile togglemenu 토글메뉴 오픈 -->
+        <!-- 모바일에서 상단 리스트메뉴 아이콘 클릭시 오른쪽에서 나오는 토글메뉴영역입니다. PC에서는 보이지 않습니다. -->
+        <div id="drawer">
+          <div class="drawer-area">
+            
+            <!-- Mobile 토글 메뉴리스트 영역 -->
+            <div id="slide-categorymenu">
+              <ul>
+                <div class="category-top" style="background:#0075cb;">서부자동차운전전문학원</div>
+                <li class="tt-fr">
+                  <a href="#">학원소개<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/intro/s01.html">학원소개</a></li>
+                    <li><a href="/intro/s02.html">셔틀버스</a></li>
+                    <li><a href="/intro/s03.html">오시는길</a></li>
+                    <li><a href="/board/bbs/board.php?bo_table=panorama">학원전경</a></li>
+                  </ul>
+                </li>
+                <li class="tt-fr">
+                  <a href="#">입학안내<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/info/s01.html">면허취득절차</a></li>
+                    <li><a href="/info/s02.html">수강료</a></li>
+					<li><a href="/info/s03.html">교육시간표</a></li>
+                  </ul>
+                </li>
+				<li class="tt-fr">
+                  <a href="#">면허시험안내<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/exam/s01.html">학과시험</a></li>
+                    <li><a href="/exam/s02.html">장내기능</a></li>
+                    <li><a href="/exam/s03.html">1종대형</a></li>
+					<li><a href="/exam/s04.html">도로주행</a></li>
+                  </ul>
+                </li>
+                <li class="tt-fr">
+                  <a href="#">수강료<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/info/s02.html">수강료</a></li>
+                  </ul>
+                </li>
+                <li class="tt-fr">
+                  <a href="#">온라인상담<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/board/bbs/board.php?bo_table=counsel">온라인상담</a></li>
+                  </ul>
+                </li>
+                <li class="tt-fr">
+                  <a href="#">셔틀버스<span class="lotate-v"><img src="/images/downbtn.png"/></span></a>
+                  <ul class="nav">
+                    <li><a href="/intro/s02.html">셔틀버스</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Mobile 토글 고객지원센터 -->
+			<!-- a href="tel:031-9889-011" a 링크영역을 고객님 전화번호로 수정해 주시면 됩니다. -->
+            <div class="toggle-customer">
+              <h4 class="tit"><a href="tel:031-989-9011">031-989-9011</a></h4>
+              <div class="cu-time"><p>1종,2종,1종대형면허 자체시험실시<br />주말반,야간반운영</p></div>
+              <div class="customer-btns">
+                <a href="/board/bbs/board.php?bo_table=counsel" class="btn1"><span>온라인상담</span></a>
+                <a href="tel:031-989-9011"><span>전화문의</span></a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <div id="blocker" onclick="removeOpened()"></div>
+        
+      </div>
+    </section>
+    
+	<!-- PC 헤더영역 header-inner -->
+	<section id="header-inner"> <!-- 스크롤시 고정 -->
+      <div class="inner">
+        
+        <!-- 로고 영역 -->
+		<!-- PC 및 Mobile 로고 공통적으로 사용 -->
+		<!-- 상단로고 파일등은 images 폴더(조각파일) 에서 확인하시고 FTP로 업로드해서 수정해 주시면 됩니다 -->
+        <h1 class="logo">
+          <a href="/"><img src="/images/logo.png" class="logo" alt="서부자동차운전전문학원" /></a>
+        </h1>
+        
+        <!-- GNB 메뉴 카테고리 영역 -->
+        <!-- 샘플사이트 기존 메뉴외에 신규메뉴 추가는 sub 클래스 안에 li를 추가해 주시면 됩니다. -->
+	    <nav>
+          <div class="gnb-wrap">
+            <ul class="gnb">
+              <span class="bars"></span>
+              <li><a href="/intro/s01.html">학원소개</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/intro/s01.html">학원소개</a></li>
+                    <li><a href="/intro/s02.html">셔틀버스</a></li>
+                    <li><a href="/intro/s03.html">오시는길</a></li>
+                    <li><a href="/board/bbs/board.php?bo_table=panorama">학원전경</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/info/s01.html">입학안내</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/info/s01.html">면허취득절차</a></li>
+                    <li><a href="/info/s02.html">수강료</a></li>
+					<li><a href="/info/s03.html">교육시간표</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/exam/s01.html">면허시험안내</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/exam/s01.html">학과시험</a></li>
+                    <li><a href="/exam/s02.html">장내기능</a></li>
+                    <li><a href="/exam/s03.html">1종대형</a></li>
+					<li><a href="/exam/s04.html">도로주행</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/info/s02.html">수강료</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/info/s02.html">수강료</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li><a href="/board/bbs/board.php?bo_table=counsel" class="last">온라인상담</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/board/bbs/board.php?bo_table=counsel">온라인상담</a></li>
+                  </ul>
+                </div>
+              </li>
+			  <li><a href="/intro/s02.html" class="last">셔틀버스</a>
+                <div class="sub-wrap">
+                  <ul class="sub">
+                    <li><a href="/intro/s02.html">셔틀버스</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>		  
+        </nav>
+        
+        <!-- 관리자 영역 -->
+		<!--
+        <div class="memberuser-btns">
+          <ul>
+            <li><a href="/board/adm/">ADMIN</a></li>
+          </ul>
+        </div>
+		-->
+        
+      </div>
+    </section>
+
+  </div>
+  
+  <!-- contents -->
+  <div id="contents">
+<!-- 신분증 인정범위-->
+<script>
+function win_open() {
+    var myWindow = window.open("http://dl.koroad.or.kr/PAGE_license/view.jsp?code=100735", "_blank", "width=600, height=550, top=50,left=100,");
+}
+</script>
+
+    <!-- 서브 상단 배경이미지 및 서브타이틀 영역 -->
+    <section class="sub-visual">
+      
+      <!-- 서브 대메뉴 타이틀명 영역 -->
+      <div class="title-area">
+        <div class="inner">
+          <h2 class="tit-main">면허시험안내</h2>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- 도로주행 코스별 바로가기 메뉴 -->
+    <section class="sec-sub sub-dorocourse">
+      <div class="inner">
+
+        <div class="dorocourse-list">
+          <ul>
+            <li><a href="/exam/s04.html#dorocourse-A">도로주행 <strong>A</strong>코스</a></li>
+            <li><a href="/exam/s04.html#dorocourse-B">도로주행 <strong>B</strong>코스</a></li>
+            <li><a href="/exam/s04.html#dorocourse-C">도로주행 <strong>C</strong>코스</a></li>
+            <li><a href="/exam/s04.html#dorocourse-D">도로주행 <strong>D</strong>코스</a></li>
+          </ul>
+	    </div>	
+
+      </div>
+    </section>
+    
+	<!-- 서브페이지 전체 영역 -->
+    <section class="sec-sub">
+	  <div class="inner">
+        
+        <div class="subpage-common">
+          
+          <!-- PC 서브 하위메뉴 영역 -->
+          <div class="left-menu">
+            <div class="menu-title"><span>면허시험안내</span></div>
+            <div class="sub-gnb">
+              <ul>
+                <li><a href="s01.html">학과시험</a></li>
+                <li><a href="s02.html">장내기능</a></li>
+				<li><a href="s03.html">1종대형</a></li>
+				<li class="active"><a href="s04.html">도로주행</a></li>
+              </ul>
+            </div>
+            <div class="left-customer"><img src="../images/sub_left_customer_241014.jpg" alt="고객센터 031-989-9011" /></div>
+			<div class="left-banner">
+              <ul>
+                <li><img src="../images/sub_left_banner1.jpg" alt="바쁜 직장인들을 위한 주말반, 야간반 운영" /></li>
+                <li><img src="../images/sub_left_banner2.jpg" alt="김포전지역, 인천서구전지역 / 한강신도시 5분거리, 장기동, 구래역 5분거리 셔틀운행" /></li>
+              </ul>
+            </div>
+          </div>
+                    
+          <!-- Mobile 서브 하위메뉴 영역 -->
+          <!-- Mobile 기본 배열3개메뉴수 설정이며, 메뉴수가 줄어들거나 늘어날시 추가된 클래스명을 삭제하거나 추가해 주시면 됩니다. -->
+          <!-- 예) mo-menulist-2 (배열2개메뉴), mo-menulist-4 (배열4개메뉴), mo-menulist-5 (배열5개메뉴) -->
+          <div class="mo-gnbmenu mo-menulist-2">  
+            <div class="mo-menulist">
+              <ul>
+                <li><a href="s01.html">학과시험</a></li>
+                <li><a href="s02.html">장내기능</a></li>
+				<li><a href="s03.html">1종대형</a></li>
+				<li class="active"><a href="s04.html">도로주행</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 서브페이지 컨텐츠 영역 --> 
+          <div class="right-contents">
+            
+            <!-- 서브페이지 타이틀 영역 -->
+            <div class="page-titlebar">
+              <div class="page-navi">
+			    <div class="tittxt"><span>도로주행</span></div>
+                <div class="navitxt">
+                  <a href="/"><i class="homeico"><img src="/images/sub_icon_home.png" alt="홈"></i></a> Home <span>></span> 면허시험안내 <span>></span> <strong>도로주행</strong>
+                </div>
+              </div>
+              <p>저희 서부자동차운전전문학원을 찾아 주신 모든 분들께 감사드립니다.</p>
+            </div>
+            
+            <div class="page-contents">
+
+              <div class="page-exam">
+                <div class="pagecom-contents" id="dorocourse-A">
+                  <h3>도로주행 A코스 동영상</h3>
+                </div>
+                <div class="videobox">
+                  <div class="video">
+					<iframe width="100" height="100" src="https://www.youtube.com/embed/jfBN2DnrpoM" title="A 코스 2020 11 09" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="pagecom-contents" id="dorocourse-B">
+                  <h3>도로주행 B코스 동영상</h3>
+                </div>
+                <div class="videobox">
+                  <div class="video">
+					<iframe width="100%" height="100%" src="https://www.youtube.com/embed/9beXXWS7ojo" title="B 코스  2020 11 09" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="pagecom-contents" id="dorocourse-C">
+                  <h3>도로주행 C코스 동영상</h3>
+                </div>
+                <div class="videobox">
+                  <div class="video">
+					<iframe width="100%" height="100%" src="https://www.youtube.com/embed/sPeTvOj_GIo" title="C 코스  2020 11 09" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="pagecom-contents" id="dorocourse-D">
+                  <h3>도로주행 D코스 동영상</h3>
+                </div>
+                <div class="videobox">
+                  <div class="video">
+					<iframe width="100%" height="100%" src="https://www.youtube.com/embed/VrMp7-s5vVA" title="D 코스  2020 11 09" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="pagecom-contents">
+                  <h3>개선된 운전면허 도로주행 시험 참고 영상</h3>
+                </div>
+                <div class="videobox">
+                  <div class="video">
+                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/wjcdWb-wHtc?si=ujXzLC-eAcEYXz-2" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+                  </div>
+                </div>
+                <div class="pagecom-contents">
+                  <h3>도로주행 전자채점 시스템 시행</h3>
+                  <ul>
+                    <li>
+                      <div class="tit">도로주행 전자채점 시스템이란?</div>
+                      <span></span>
+                      <p>도로주행시험 채점의 공정성과 객관성을 확보하고 시험의 실용성과 편의성을 제고하기 위해 전자채점 시스템을 도입</p>
+                    </li>
+                    <li>
+                      <span></span>
+                      <p>내비게이션 음성 길 안내로 코스를 암기할 필요가 없어져 시험이 더욱 편리해지며 태블릿 PC를 이용한 전자채점 도입으로 시험이 더욱 공정해집니다.</p>
+                    </li>
+                  </ul>
+                </div>
+                <div class="tablebox">
+                  <table class="table-layout" cellpadding="0" cellspacing="0">
+                    <colgroup>
+                      <col width="20%" />
+                      <col width="80%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>항목</th>
+                        <th>내용</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th>준비물, 수수료</th>
+                        <td class="area">
+						  응시원서, 신분증 <a href="http://dl.koroad.or.kr/PAGE_license/view.jsp?code=100735" target="_blank" title="사진등록 새창열기" onclick="win_open(this.href, 'exam15','600','550',''); return false;"><font style="color: #f28d22">(신분증 인정 범위)</font></a>
+						</td>
+                      </tr>
+					  <tr>
+                        <th>시험코스</th>
+                        <td class="area">총연장 5km 이상</td>
+                      </tr>
+					  <tr>
+                        <th>시험내용</th>
+                        <td class="area">긴급자동차 양보, 어린이보호구역, 지정속도 위반 등 안전운전에 필요한 57개 항목을 평가</td>
+                      </tr>
+                      <tr>
+                        <th>채점기준</th>
+                        <td class="area"><a href="http://dl.koroad.or.kr/koroadfiles/commonFiles/template/standard05.pdf" style="text-decoration: underline;">상세보기</a></td>
+                      </tr>
+					  <tr>
+                        <th>합격기준</th>
+                        <td class="area">70점 이상<br />시험관이 전자채점 시스템에 의하여 감점방식으로 채점</td>
+                      </tr>
+					  <tr>
+                        <th>실격기준</th>
+                        <td class="area">
+                          (1) 3회 이상 “출발불능”, “클러치 조작 불량으로 인한 엔진정지”, “급브레이크 사용”, “급조작·급출발” 또는 그 밖의 사유로 운전능력이 현저하게 부족한 것으로 인정되는 경우<br />
+						  (2) 안전거리 미확보와 경사로에서 뒤로 1미터 이상 밀리는 현상 등 운전능력 부족으로 교통사고를 일으킬 위험이 현저한 경우 또는 교통사고를 야기한 경우<br />
+						  (3) 음주, 과로, 마약, 대마 등 약물의 영향 및 휴대전화 사용 등으로 정상적으로 운전하지 못할 우려가 있거나 교통안전과 소통을 위한 시험관의 지시 및 통제에 불응한 경우<br />
+						  (4) 도로의 중앙으로부터 우측 부분을 통행하여야 할 의무를 위반한 경우<br />
+						  (5) 신호 또는 지시에 따를 의무를 위반한 경우<br />
+						  (6) 보행자 보호의무 등을 소홀히 한 경우<br />
+						  (7) 어린이통학버스의 특별보호의무를 위반한 경우<br />
+						  (8) 법령 또는 안전표지 등으로 지정되어 있는 최고속도를 10㎞/h 초과한 경우<br />
+						  (9) 어린이보호구역, 노인 및 장애인 보호구역에서 지정되어 있는 최고속도를 초과한 경우<br />
+						  (10) 출발 시(출발지시)부터 종료 시(결과판정)까지 좌석안전띠를 착용하지 않은 경우<br />
+						  (11) 긴급자동차의 우선통행 시 일시정지하거나 진로를 양보하지 않은 경우<br />
+						  (12) 중간접수 합계가 합격 기준에 미달한 경우
+						</td>
+                      </tr>
+					  <tr>
+                        <th>주의사항</th>
+                        <td class="area">
+						  - 연습운전면허 유효기간(발급일로부터 1년) 이내 도로주행시험에 합격하여야 함.<br />
+                          - 연습운전면허 유효기간이 지났을 경우, 도로주행시험 접수가 불가능하며 학과시험, 기능시험에 재 응시하여야 함.(교통안전교육은 재수강 불필요)
+						</td>
+                      </tr>
+					  <tr>
+                        <th>불합격 후 재응시</th>
+                        <td class="area">
+						  불합격일로부터 3일 경과 후에 재 응시 가능<br />
+                          예) 1일(월요일)에 불합격하였을 경우, 4일(목요일)부터 재 응시가능
+						</td>
+                      </tr>
+                    </tbody>
+				  </table>
+                </div>
+              </div>
+
+			</div>            
+          </div>
+        </div>
+        
+	  </div>
+    </section>
+
+  </div>
+	
+  <!-- footer -->
+  <div id="footer">
+
+    <!-- 하단 컨텐츠 - 하단 기업정보 및 SNS 영역 -->
+    <section class="footbottom">
+      <div class="inner">
+        
+	    <div class="company-info">
+          <dl>
+            <dt>상호 :</dt>
+            <dd>서부자동차원전전문학원</dd>
+          </dl>
+          <dl>
+            <dt>주소 :</dt>
+            <dd>경기 김포시 양촌읍 김포한강4로 279-36 (석모리 892-3)</dd>
+          </dl>
+          <dl>
+            <dt>원장 :</dt>
+            <dd>김진철</dd>
+          </dl>
+          <dl>
+            <dt>사업자등록번호 :</dt>
+            <dd>137-21-46453</dd>
+          </dl>
+          <dl>
+            <dt>학원코드 :</dt>
+            <dd>13-236</dd>
+          </dl>
+          <div class="copyright">COPYRIGHT &copy; <span class="textbold">서부자동차운전전문학원</span> ALL RIGHTS RESERVED.</div>
+        </div>
+
+        <div class="foot-callcenter">
+	      <ul>
+	        <li class="call"><a href="tel:031-989-9011">상담전화 : 031-989-9011</a></li>
+			<li class="admin"><a href="/board/adm/">관리자</a></li>
+	      </ul>
+	    </div>
+        
+      </div>
+    </section>
+
+  </div>
+  
+  <!-- gototop -->
+  <div class="gototop">
+    <a href="#" class="top">TOP</a>
+  </div>
+
+</div>
+
+<!-- AceCounter Log Gathering Script V.8.0.2019080601 -->
+<script language='javascript'>
+	var _AceGID=(function(){var Inf=['gtb7.acecounter.com','8080','BI1A47326098986','AW','0','NaPm,Ncisy','ALL','0']; var _CI=(!_AceGID)?[]:_AceGID.val;var _N=0;var _T=new Image(0,0);if(_CI.join('.').indexOf(Inf[3])<0){ _T.src ="https://"+Inf[0]+'/?cookie'; _CI.push(Inf);  _N=_CI.length; } return {o: _N,val:_CI}; })();
+	var _AceCounter=(function(){var G=_AceGID;var _sc=document.createElement('script');var _sm=document.getElementsByTagName('script')[0];if(G.o!=0){var _A=G.val[G.o-1];var _G=(_A[0]).substr(0,_A[0].indexOf('.'));var _C=(_A[7]!='0')?(_A[2]):_A[3];var _U=(_A[5]).replace(/\,/g,'_');_sc.src='https:'+'//cr.acecounter.com/Web/AceCounter_'+_C+'.js?gc='+_A[2]+'&py='+_A[4]+'&gd='+_G+'&gp='+_A[1]+'&up='+_U+'&rd='+(new Date().getTime());_sm.parentNode.insertBefore(_sc,_sm);return _sc.src;}})();
+</script>
+<!-- AceCounter Log Gathering Script End -->
+
+<!-- MR Script Ver 2.0 -->
+<script async="true" src="//log1.toup.net/mirae_log_chat_common.js?adkey=snucj" charset="UTF-8"></script>
+<!-- MR Script END Ver 2.0 -->
+
+<!-- NAVER SCRIPT START-->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_b12766dabb5";
+if(window.wcs) {
+        wcs.inflow("xn--4k0b59h03gyoc8xgt3jwfy2d53aa177iqox3he.kr");
+}
+wcs_do();
+</script>
+<!-- NAVER SCRIPT END -->
+</body>
+</html>

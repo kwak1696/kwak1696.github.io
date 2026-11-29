@@ -1,0 +1,58 @@
+{
+  "retrieved_at": "2026-11-19T21:50:47.464113+09:00",
+  "sort": "newest",
+  "scope": "Publicly retrievable comments including replies; no account login used. Relative ages are platform display labels, not exact publication dates.",
+  "total_retrieved": 21,
+  "top_level_total": 16,
+  "reply_total": 5,
+  "videos": [
+    {
+      "course": "A",
+      "video_id": "jfBN2DnrpoM",
+      "channel_matches": true,
+      "reported_count": 7,
+      "retrieved_count": 7,
+      "top_level_count": 6,
+      "reply_count": 1,
+      "uploader_comment_count": 0,
+      "source_url": "https://www.youtube.com/watch?v=jfBN2DnrpoM",
+      "raw_file": "A-jfBN2DnrpoM.info.json"
+    },
+    {
+      "course": "B",
+      "video_id": "9beXXWS7ojo",
+      "channel_matches": true,
+      "reported_count": 10,
+      "retrieved_count": 10,
+      "top_level_count": 7,
+      "reply_count": 3,
+      "uploader_comment_count": 0,
+      "source_url": "https://www.youtube.com/watch?v=9beXXWS7ojo",
+      "raw_file": "B-9beXXWS7ojo.info.json"
+    },
+    {
+      "course": "C",
+      "video_id": "sPeTvOj_GIo",
+      "channel_matches": true,
+      "reported_count": 4,
+      "retrieved_count": 4,
+      "top_level_count": 3,
+      "reply_count": 1,
+      "uploader_comment_count": 0,
+      "source_url": "https://www.youtube.com/watch?v=sPeTvOj_GIo",
+      "raw_file": "C-sPeTvOj_GIo.info.json"
+    },
+    {
+      "course": "D",
+      "video_id": "VrMp7-s5vVA",
+      "channel_matches": true,
+      "reported_count": 0,
+      "retrieved_count": 0,
+      "top_level_count": 0,
+      "reply_count": 0,
+      "uploader_comment_count": 0,
+      "source_url": "https://www.youtube.com/watch?v=VrMp7-s5vVA",
+      "raw_file": "D-VrMp7-s5vVA.info.json"
+    }
+  ]
+}

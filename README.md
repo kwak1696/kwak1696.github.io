@@ -17,3 +17,15 @@ Edit `build_site.py`, update the effective date when appropriate, then run `pyth
 Keep policy statements aligned with shipped behavior. Current disclosures cover foreground GPS, optional device bearing, local map data, development-only online sharing, GMA/UMP, hosting and email inquiries. This site does not certify Google approval or replace the app's Data safety, age, consent, device-testing and production-service reviews.
 
 GitHub Pages hosting is used for project information and documentation, not to run the game's commercial service. `app-ads.txt` discovery still depends on the developer website linked in a published store listing; a public file alone is not AdMob verification.
+
+## Seobu driving course guide
+
+The independent Korean A-D driving study guide is available at <https://kwak1696.github.io/seobu-road-guide/>. Its four static pages include course maps, historical education video references, local roadview videos, sources and browser-local practice checklists. It does not represent the driving school or certify current lane, signal, speed, U-turn or stopping-point conditions.
+
+Guide files are under `seobu-road-guide/`; the existing Stick World pages remain at the site root. Edit the guide content in `tools/seobu-road-guide/content.json`, then regenerate its HTML from the repository root:
+
+```powershell
+python tools/seobu-road-guide/build_site.py --output seobu-road-guide --origin https://kwak1696.github.io/seobu-road-guide
+```
+
+The guide works under the project subpath using relative asset links. Media for this public copy removes unrelated browser chrome where needed; historical road imagery, attribution, route content and full video durations are preserved. Evidence and derivative metadata are in `seobu-road-guide/assets/source/`.

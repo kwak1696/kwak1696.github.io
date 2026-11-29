@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "prepared_on": "2026-11-19",
+  "prepared_by": "/root/roadview_route_plan",
+  "status": "planning_only_not_roadview_verified",
+  "coordinate_policy": "Coordinates and Naver panorama IDs have not been inferred or populated.",
+  "source_documents": [
+    "../서부학원-도로주행-상세분석.md",
+    "../서부학원-도로주행-영상대조분석.md",
+    "../서부학원-도로주행-댓글검토.md",
+    "../videos/A-video-analysis.md",
+    "../videos/B-video-analysis.md",
+    "../videos/C-video-analysis.md",
+    "../videos/D-video-analysis.md"
+  ],
+  "distance_basis": "Map distances are approximate cumulative distances from the course start, copied from the 2020-11-09 map analysis. Null means not securely matched or illegible; video playback times are not travel-time or distance measurements.",
+  "navigation_method": "Use the visible Naver Street View direction controls/clickable road direction to follow the complete road path. Search/map repositioning is for locating the start or recovering a wrong branch; do not silently omit intermediate route coverage.",
+  "common_capture_rules": [
+    "Record the panorama shooting month/date shown in the UI, the capture timestamp, the visible place/road name and source URL when available.",
+    "Capture the initial driving-facing view and every completed forward movement after the panorama has loaded. Do not skip unremarkable straight sections.",
+    "At each intersection, retain approach, stop-line/arrow view, turn path and exit view. Also retain crosswalks, traffic signs, U-turn supplemental signs and lane connections.",
+    "Do not treat the fixed Street View camera position as proof of which lane an actual test vehicle must use.",
+    "If a road segment has no Street View coverage or is inaccessible, record the gap explicitly; do not synthesize or silently substitute frames.",
+    "Capture shared road segments separately for each course sequence and direction. In particular C return and D repeated Janggi Station crossing must preserve their actual order.",
+    "Keep Naver attribution and displayed shooting-date evidence in at least the raw captures. A newer viewing date does not establish a newer shooting date.",
+    "Road markings are static evidence from the displayed shooting date. A captured signal phase does not establish the current signal cycle or test instruction."
+  ],
+  "priority_change_checks": [
+    {"id":"C-UNYANG-CONNECTION","course":"C","place":"운양역사거리 이후 유턴 접근","old_video_time":"04:32","old_video_claim":"교차로 통과 뒤 왼쪽 한 차로 변경 안내","comment_claim":"공사 이후 차로 변경 없이 진행하면 1차로로 연결된다는 일반 이용자 제보","verification":"Capture at least one approach, intersection lane-arrow view, crossing, and post-intersection lane connection. Do not apply either old-video action or comment as confirmed until the dated panorama can support the geometry.","comment_url":"https://www.youtube.com/watch?v=sPeTvOj_GIo&lc=UgxkaMBXB-WVTLNmRRp4AaABAg"},
+    {"id":"C-JANGGI-GUIDE-LINES","course":"C","place":"장기역사거리 좌회전","old_video_time":"02:20","comment_claim":"2차로 좌회전 유도선이 추가됐다는 제보","verification":"Capture current-in-panorama approach lane arrows, each left-turn guide line and exit lanes. Compare with old footage; record shooting month.","comment_url":"https://www.youtube.com/watch?v=sPeTvOj_GIo&lc=UgzOaZu_qEf0cuHDZcl4AaABAg"},
+    {"id":"B-GEUMBIT1-GUIDE-LINES","course":"B","place":"금빛수로1교사거리 좌회전","old_video_time":"04:07","comment_claim":"2차로 좌회전 유도선이 추가됐고 인접 유도선 혼동 경험이 있다는 제보","verification":"Capture approach arrows, both turning guide lines and exit lanes. Verify the place name separately from D's preceding third-left-turn intersection.","comment_url":"https://www.youtube.com/watch?v=9beXXWS7ojo&lc=UgwnBSk2H3HHjiTYcZ14AaABAg"},
+    {"id":"C-UTURN-SIGN","course":"C","place":"모담공원입구 쪽 유턴 지점(코스도 명칭 판독)","old_video_time":"05:17","old_video_claim":"보행신호시 유턴 안내","verification":"Capture the U-turn sign, supplemental condition sign, approach lane and pedestrian crossing. Keep unreadable wording unresolved."},
+    {"id":"D-THIRD-LEFT-NAME","course":"D","place":"지도 ⑨ 약 2.8km 금빛수로 쪽 좌회전 교차로","old_video_time":"04:32–04:40","verification":"Determine the visible intersection name/bridge number from map UI or sign; no name has yet been confirmed. The next straight crossing is labelled 금빛수로1교사거리 at 05:08 in the old video."}
+  ],
+  "routes": [
+    {
+      "course":"A",
+      "old_video_id":"jfBN2DnrpoM",
+      "old_video_url":"https://www.youtube.com/watch?v=jfBN2DnrpoM",
+      "map_total_km":5.1,
+      "start":{"label":"서부자동차운전전문학원 앞 출발 위치","search_hint":"김포 서부자동차운전전문학원","known_address":"경기도 김포시 양촌읍 김포한강4로 279-36","position_check":"Find the actual roadside start position from the old video's 00:00 view; a place-search pin alone does not identify that point."},
+      "finish":{"label":"솔터공원입구 진입로를 지난 우측 포켓차로 부근","shared_with":"B start","certainty":"The map establishes the shared A finish/B start. The detailed entrance/lay-by wording also appears in an ordinary user's timeline and requires visual matching."},
+      "waypoints":[
+        {"seq":1,"id":"A-START","place":"학원 앞","action":"출발해 학원 앞 교차로 접근","map_no":1,"map_km":0,"video_time":"00:00","old_instruction":"출발용 왼쪽 신호, 출발 후 소등"},
+        {"seq":2,"id":"A-FIRST-LEFT","place":"모산마을사거리/학원 앞 첫 교차로","action":"좌회전","map_no":2,"map_km":0.1,"video_time":"00:56","old_instruction":"좌회전 뒤 2차로 진입","check":"교차로 명칭·신호·노면 화살표·회전 유도선"},
+        {"seq":3,"id":"A-YEONUNSA","place":"연운사사거리","action":"직진 통과","map_km":null,"video_time":"01:24–01:26"},
+        {"seq":4,"id":"A-LAKE","place":"호수공원사거리","action":"직진 통과 후 다음 좌회전 준비","map_no":3,"map_km":1.7,"video_time":"02:06","match_note":"Map-place match from prior analysis; the video itself does not measure cumulative distance."},
+        {"seq":5,"id":"A-PREPARE-HANGARAM","place":"호수공원 통과 뒤/한가람사거리 접근","action":"직진하며 차로 연결 관찰","map_km":null,"video_time":"02:22","old_instruction":"왼쪽 신호·안전확인·차로 변경"},
+        {"seq":6,"id":"A-HANGARAM","place":"구래동 한가람사거리","action":"좌회전","map_no":4,"map_km":2.3,"video_time":"02:50 안내 / 03:36 실제 회전","old_instruction":"포켓차로 접근 및 좌회전 뒤 2차로 진입"},
+        {"seq":7,"id":"A-GURAE","place":"구래삼거리로 대응되는 교량 아래 교차로","action":"좌회전","map_no":5,"map_km":3.4,"video_time":"05:10 안내 / 05:30 부근 실제 회전","old_instruction":"회전 전 3차로 → 회전 후 3차로","check":"교차로의 현재 명칭과 좌회전 차로 수·각 유도선"},
+        {"seq":8,"id":"A-MAP6","place":"지도 ⑥ 통과 지점(명칭 미확정)","action":"직진 통과","map_no":6,"map_km":4.1,"video_time":null},
+        {"seq":9,"id":"A-RIGHT-PREPARE","place":"마산역 접근 전 육교 부근","action":"직진하며 차로 연결 관찰","map_km":null,"video_time":"06:10","old_instruction":"오른쪽 신호·안전확인·차로 변경"},
+        {"seq":10,"id":"A-MASAN","place":"마산역사거리","action":"직진 통과","map_no":7,"map_km":4.6,"video_time":"06:46"},
+        {"seq":11,"id":"A-FINISH","place":"솔터공원입구 지난 우측 포켓차로 부근","action":"우측 종료 위치까지 이동","map_no":8,"map_km":5.1,"video_time":"07:24 신호 / 07:44 종료","check":"정확한 종료 위치·포켓차로 연결·B 출발 방향"}
+      ]
+    },
+    {
+      "course":"B",
+      "old_video_id":"9beXXWS7ojo",
+      "old_video_url":"https://www.youtube.com/watch?v=9beXXWS7ojo",
+      "map_total_km":6.1,
+      "start":{"label":"솔터공원 부근 A 종료 위치","shared_with":"A finish","position_check":"Match A's final captured location and B's old opening view. Preserve B's actual travel-facing direction."},
+      "finish":{"label":"학원 앞 진입로 내부 종료 위치","shared_with":"A/C start vicinity"},
+      "distance_uncertainties":"B ④ is read as 1.4/1.6 km in the photo; southern/eastern intermediate 2.4/2.6/2.8 km labels and exact name matching remain unresolved.",
+      "waypoints":[
+        {"seq":1,"id":"B-START","place":"솔터공원 부근","action":"출발해 도로 흐름으로 진행","map_no":1,"map_km":0,"video_time":"00:12 부근(댓글 타임라인)","check":"A 종료점과 실제 일치·진행 방향"},
+        {"seq":2,"id":"B-SMATOPIA","place":"스마토피아사거리","action":"직진 통과","map_no":2,"map_km":0.6,"video_time":"00:49","old_instruction":"통과 뒤 왼쪽 한 차로"},
+        {"seq":3,"id":"B-HOSPITAL","place":"뉴고려병원 앞","action":"직진","map_no":3,"map_km":0.9,"video_time":"01:18","old_instruction":"3차로 진입 후 직진","check":"차로가 생성·합류하는 연결 구조"},
+        {"seq":4,"id":"B-GOCHANG","place":"고창마을사거리","action":"직진 통과","map_no":4,"map_km":null,"video_time":"01:41","old_instruction":"통과 뒤 왼쪽 한 차로","distance_note":"Photo label 1.4/1.6 km unresolved."},
+        {"seq":5,"id":"B-CHODANG","place":"초당마을사거리","action":"직진 통과","map_no":5,"map_km":2.0,"video_time":"02:13","old_instruction":"통과 뒤 왼쪽 한 차로"},
+        {"seq":6,"id":"B-HEOSAN","place":"허산입구삼거리로 대응되는 첫 순환 교차로","action":"좌회전","map_km":null,"video_time":"02:46–02:56","match_note":"Name matched using the map sequence; video name was not distinctly read.","check":"실제 교차로 명칭·차로 자동 연결·회전 진입 차로"},
+        {"seq":7,"id":"B-CENTRAL-XI","place":"센트럴자이아파트 정문 부근","action":"정문을 지나 직진","map_km":null,"video_time":"03:29","old_instruction":"정문 지난 뒤 왼쪽 한 차로"},
+        {"seq":8,"id":"B-GEUMBIT1","place":"금빛수로1교사거리","action":"좌회전","map_km":null,"video_time":"04:07 안내 / 04:12–04:16 실제 회전","priority_check":"B-GEUMBIT1-GUIDE-LINES"},
+        {"seq":9,"id":"B-GEUMBIT5","place":"금빛수로5교사거리","action":"직진 통과","map_km":null,"video_time":"04:42"},
+        {"seq":10,"id":"B-JANGGI","place":"장기역사거리","action":"직진 통과","map_no":9,"map_km":4.2,"video_time":"05:35"},
+        {"seq":11,"id":"B-JANGGI-MIDDLE","place":"장기중삼거리","action":"직진 통과","map_km":null,"video_time":"05:48"},
+        {"seq":12,"id":"B-UNGOK","place":"운곡사거리","action":"직진 통과","map_no":10,"map_km":5.1,"video_time":"06:06","match_note":"Map-place correspondence should be visually rechecked."},
+        {"seq":13,"id":"B-APPROACH-MOSAN","place":"학원 앞 모산마을입구사거리 접근","action":"직진·차로 연결 관찰","map_no":11,"map_km":5.4,"video_time":"06:16","old_instruction":"영상은 다음 좌회전 약 500m 전 왼쪽 한 차로 이동 안내","check":"횡단보도·점선 구간·포켓차로 생성 위치"},
+        {"seq":14,"id":"B-MOSAN","place":"모산마을입구사거리","action":"학원 방향 좌회전","map_no":12,"map_km":5.9,"video_time":"06:32 안내 / 06:46–06:50 실제 회전"},
+        {"seq":15,"id":"B-FINISH","place":"학원 앞 진입로 내부","action":"종료 위치까지 진행","map_no":13,"map_km":6.1,"video_time":"06:59 종료 신호","check":"학원 진입로·정확한 종료 위치"}
+      ]
+    },
+    {
+      "course":"C",
+      "old_video_id":"sPeTvOj_GIo",
+      "old_video_url":"https://www.youtube.com/watch?v=sPeTvOj_GIo",
+      "map_total_km":5.5,
+      "start":{"label":"학원 앞 A와 같은 출발 위치","shared_with":"A start","position_check":"Initial departure direction is toward the same first junction; first turn is right unlike A."},
+      "finish":{"label":"두손방문요양원 앞이라고 코스도에 적힌 C 종료 위치","shared_with":"D start","certainty":"Photo wording; exact current business name/address not verified. C old video 07:20 stops near the right roadside after returning past 금빛수로5교 and before 장기역."},
+      "waypoints":[
+        {"seq":1,"id":"C-START","place":"학원 앞","action":"출발해 첫 교차로 접근","map_no":1,"map_km":0,"video_time":"00:11–00:14","old_instruction":"출발용 왼쪽 신호 → 소등"},
+        {"seq":2,"id":"C-FIRST-RIGHT","place":"모산마을사거리/학원 앞 첫 교차로","action":"우회전","map_no":2,"map_km":0.1,"video_time":"00:23 준비 / 00:37–00:42 실제 회전","old_instruction":"우회전 뒤 00:47 왼쪽 한 차로"},
+        {"seq":3,"id":"C-UNGOK","place":"운곡사거리","action":"직진 통과","map_km":null,"video_time":"00:59–01:00"},
+        {"seq":4,"id":"C-JANGGI-MIDDLE","place":"장기중삼거리","action":"직진 통과","map_no":3,"map_km":1.3,"video_time":"01:17","old_instruction":"통과 뒤 왼쪽 한 차로"},
+        {"seq":5,"id":"C-JANGGI","place":"장기역사거리","action":"좌회전","map_no":4,"map_km":1.8,"video_time":"02:20","priority_check":"C-JANGGI-GUIDE-LINES"},
+        {"seq":6,"id":"C-GOCHANG-MIDDLE","place":"고창중사거리","action":"직진 통과","map_km":null,"video_time":"03:11"},
+        {"seq":7,"id":"C-ENDPOINT-OUTBOUND","place":"C 종료/D 출발 위치를 바깥 방향으로 통과","action":"직진 통과","map_no":5,"map_km":null,"video_time":null,"check":"귀환 시 종료할 지점을 반대편에서 먼저 확인"},
+        {"seq":8,"id":"C-GEUMBIT5-OUTBOUND","place":"금빛수로5교사거리","action":"직진 통과","map_no":6,"map_km":null,"video_time":"03:35"},
+        {"seq":9,"id":"C-HANGANG-OUTBOUND","place":"한강로입구사거리","action":"직진 통과","map_no":7,"map_km":null,"video_time":"03:56"},
+        {"seq":10,"id":"C-UNYANG-OUTBOUND","place":"운양역사거리","action":"직진 통과","map_no":8,"map_km":3.5,"video_time":"04:32 부근","priority_check":"C-UNYANG-CONNECTION","old_instruction":"영상의 통과 뒤 왼쪽 한 차로 안내는 현재 적용 보류"},
+        {"seq":11,"id":"C-UTURN","place":"모담공원입구 쪽 유턴 지점(코스도 명칭)","action":"유턴","map_no":9,"map_km":3.9,"video_time":"05:17 조건 안내 / 05:22–05:28 실제 유턴","priority_check":"C-UTURN-SIGN"},
+        {"seq":12,"id":"C-UNYANG-RETURN","place":"운양역사거리 귀환 방향","action":"직진 통과","map_no":8,"map_km":4.3,"video_time":"05:56","check":"같은 장소의 반대 방향 시야·복귀 차로 연결"},
+        {"seq":13,"id":"C-HANGANG-RETURN","place":"한강로입구사거리 귀환 방향","action":"직진 통과","map_no":7,"map_km":5.2,"video_time":"06:33"},
+        {"seq":14,"id":"C-GEUMBIT5-RETURN","place":"금빛수로5교사거리 귀환 방향","action":"직진 통과","map_no":6,"map_km":5.4,"video_time":"06:59–07:00","old_instruction":"통과 뒤 오른쪽 한 차로"},
+        {"seq":15,"id":"C-FINISH","place":"두손방문요양원 앞이라고 코스도에 적힌 위치","action":"오른쪽 종료 위치까지 진행","map_no":5,"map_km":5.5,"video_time":"07:20","check":"현재 상호·정확한 정차 위치·D 출발 방향"}
+      ]
+    },
+    {
+      "course":"D",
+      "old_video_id":"VrMp7-s5vVA",
+      "old_video_url":"https://www.youtube.com/watch?v=VrMp7-s5vVA",
+      "map_total_km":5.8,
+      "start":{"label":"C 종료 위치(두손방문요양원 앞이라는 코스도 표기)","shared_with":"C finish","position_check":"Start from the C final roadside position with D's old opening travel direction, toward 고창초교입구/장기역. Exact current business/address not verified."},
+      "finish":{"label":"학원 앞 진입로 내부 종료 위치","shared_with":"B finish"},
+      "waypoints":[
+        {"seq":1,"id":"D-START","place":"C 종료와 같은 도로변 출발 위치","action":"출발해 장기역 방향으로 진행","map_no":1,"map_km":0,"video_time":"00:04","old_instruction":"출발용 왼쪽 신호"},
+        {"seq":2,"id":"D-GOCHANG-ELEMENTARY","place":"고창초교입구사거리","action":"직진 통과","map_no":2,"map_km":0.2,"video_time":"00:22","old_instruction":"00:28 왼쪽 한 차로"},
+        {"seq":3,"id":"D-JANGGI-FIRST","place":"장기역사거리 첫 통과","action":"직진 통과","map_no":3,"map_km":0.5,"video_time":"01:06","check":"C 좌회전과 다른 동작이며 D 귀환 재직진과도 접근 방향 다름"},
+        {"seq":4,"id":"D-JANGGI-HIGH","place":"장기고입구사거리","action":"직진 통과","map_no":4,"map_km":0.8,"video_time":"01:28","old_instruction":"01:40 왼쪽 한 차로"},
+        {"seq":5,"id":"D-GOCHANG-LEFT","place":"고창마을사거리","action":"첫 번째 좌회전","map_no":5,"map_km":1.1,"video_time":"01:58–02:00","old_instruction":"1차로에서 좌회전해 2차로 진입"},
+        {"seq":6,"id":"D-CHODANG","place":"초당마을사거리","action":"직진 통과","map_no":6,"map_km":1.7,"video_time":"02:12","old_instruction":"통과 뒤 왼쪽 한 차로"},
+        {"seq":7,"id":"D-HEOSAN-LEFT","place":"허산입구삼거리로 지도와 대응되는 교차로","action":"두 번째 좌회전","map_no":7,"map_km":2.2,"video_time":"02:44 준비 / 02:58–03:04 실제 좌회전","check":"도로 굴곡이 아닌 신호교차로 좌회전임은 기존 영상으로 확인; 현재 차로 연결 확인"},
+        {"seq":8,"id":"D-CENTRAL-XI","place":"센트럴자이아파트 정문 부근","action":"직진 통과","map_no":8,"map_km":2.4,"video_time":"03:44 변경 안내 부근","old_instruction":"다음 회전을 위해 왼쪽 한 차로","match_note":"아파트 위치·지도번호와 영상 변경 지점의 정확한 대응은 거리뷰에서 확인."},
+        {"seq":9,"id":"D-THIRD-LEFT","place":"금빛수로 쪽 교차로(정확한 교량 번호 미확정)","action":"세 번째 좌회전","map_no":9,"map_km":2.8,"video_time":"04:06 준비 / 04:32–04:40 실제 회전","old_instruction":"회전 후 2차로 진입","priority_check":"D-THIRD-LEFT-NAME"},
+        {"seq":10,"id":"D-GEUMBIT1-STRAIGHT","place":"금빛수로1교사거리","action":"직진 통과","map_km":null,"video_time":"05:08","check":"직전 세 번째 좌회전 교차로와 구분"},
+        {"seq":11,"id":"D-JANGGI-SECOND","place":"장기역사거리 재통과","action":"다른 접근 방향에서 직진 통과","map_no":3,"map_km":3.9,"video_time":"05:52","check":"첫 0.5km 통과와 다른 축; 회전하지 않음"},
+        {"seq":12,"id":"D-JANGGI-MIDDLE","place":"장기중삼거리","action":"직진 통과","map_km":null,"video_time":"06:12"},
+        {"seq":13,"id":"D-UNGOK","place":"운곡사거리","action":"직진 통과","map_no":10,"map_km":null,"video_time":"06:20"},
+        {"seq":14,"id":"D-MOSAN-APPROACH","place":"학원 앞 모산마을사거리 접근","action":"직진·차로 연결 관찰","map_no":11,"map_km":5.1,"video_time":"06:48","old_instruction":"왼쪽 한 차로 준비","check":"횡단보도 이후 점선·포켓차로"},
+        {"seq":15,"id":"D-MOSAN-LEFT","place":"모산마을사거리","action":"네 번째 좌회전(학원 방향)","map_no":12,"map_km":5.6,"video_time":"07:14–07:22"},
+        {"seq":16,"id":"D-FINISH","place":"학원 앞 진입로 내부","action":"종료 위치까지 진행","map_no":13,"map_km":5.8,"video_time":"07:32 종료 준비","check":"정확한 종료 위치"}
+      ]
+    }
+  ]
+}

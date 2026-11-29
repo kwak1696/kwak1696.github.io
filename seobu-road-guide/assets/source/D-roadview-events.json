@@ -1,0 +1,22 @@
+[
+  {
+    "seconds": 10,
+    "note": "D 출발: C 종료 도로변 부근",
+    "url": "https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90?c=17.00,0,0,0,adh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611192315%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90&p=AfTUnNdZkDv6v9_q61-t4w,-148.02,23.77,80,Float"
+  },
+  {
+    "seconds": 72.813,
+    "note": "고창마을사거리 첫 좌회전 접근",
+    "url": "https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90?c=17.00,0,0,0,adh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611192315%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90&p=i9i1m8kiCDCSNEpDQsOu1A,-140.55,-2.92,80,Float"
+  },
+  {
+    "seconds": 111.569,
+    "note": "고창마을 회전 후 반대편 촬영점 연결: 복구 구간 편집 제외",
+    "url": "https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90?c=17.00,0,0,0,adh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611192315%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90&p=sl-6yUTzUeTO_lol1um_sw,113.57,-2.92,80,Float"
+  },
+  {
+    "seconds": 126.541,
+    "note": "고창마을사거리 이후 김포한강2로 공통구간 도달: 이후 B 영상 재사용",
+    "url": "https://map.naver.com/p/search/%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90?c=17.00,0,0,0,adh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611192315%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EA%B9%80%ED%8F%AC%20%EC%84%9C%EB%B6%80%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90&p=sl-6yUTzUeTO_lol1um_sw,113.57,-2.92,80,Float&isMini=true"
+  }
+]
