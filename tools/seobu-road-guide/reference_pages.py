@@ -442,6 +442,8 @@ class ReferenceBuilder:
             body = self.section("roadview-reference", f"{course} 로드뷰 보기", f'<div class="reference-video"><video controls playsinline preload="none" poster="../assets/images/hero-{course}.jpg" aria-label="{course} 코스 과거 거리뷰 참고 편집본"><source src="../{video}" type="video/mp4">이 브라우저는 동영상을 지원하지 않습니다. 아래 원본 파일 저장 링크를 이용해주세요.</video></div><p><strong>재생 길이 {escape(c["roadview"])}</strong> · {escape(c["roadviewNote"])}</p>')
             body += self.section("read-roadview", "영상에서 확인할 것", f'<p>{escape(c["memory"])}</p><p>{escape(c["notice"])}</p><ul><li>도로 외형과 접근·회전·출구를 연결해 봅니다.</li><li>생략 표시가 있는 회전은 교육영상의 해당 장면을 함께 확인합니다.</li><li>거리뷰 차량 위치·촬영 당시 신호 색은 시험차의 지정 차로·현재 신호를 입증하지 않습니다.</li><li>2026.11.19는 자료 제작·확인일입니다. 화면 속 도로는 2024–2025년 거리뷰이며, 영상 재생 길이는 실제 시험 소요시간이 아닙니다.</li></ul>')
             links = f'<p><a href="../{COURSE_FILES[course]}">{course} 구간별 가이드</a> · <a href="course-{lower}-video.html">시간별 교육영상 분석</a> · <a href="web-video-records.html">웹 영상 변환 기록</a></p>'
+            if course in "BD":
+                links += f'<p><a href="practice-notes.html#case-{lower}">{course} 경험 기반 주의사항과 대응</a> · 2026.11.29 제공된 사용자 경험을 별도로 정리했습니다.</p>'
             if course in "CD":
                 links += f'<p><a href="{lower}-edit-records.html">{course} 편집 검증 기록</a> · <a href="{lower}-roadview-events.html">{course} 촬영 이벤트</a></p>'
             if course == "D":
@@ -522,17 +524,18 @@ class ReferenceBuilder:
             toc.append((group, title))
         self.write("index.html", "읽으면서 확인하는 자료 모음", "분석 문서·코스도·영상·촬영 기록을 파일 다운로드 없이 상세페이지에서 읽어보세요.", body, toc, [], "자료 모음", "library")
 
-    def build(self) -> list[dict]:
+    def build(self, additional_pages: list[dict] | None = None) -> list[dict]:
         self.build_markdown_pages()
         self.build_maps()
         self.build_roadviews()
         self.build_source_index()
         self.build_records()
         self.build_official_archive()
+        self.pages.extend(additional_pages or [])
         self.build_library()
         return self.pages
 
 
-def build_reference_pages(dist: Path, origin: str, content: dict, routes: dict) -> list[dict]:
+def build_reference_pages(dist: Path, origin: str, content: dict, routes: dict, additional_pages: list[dict] | None = None) -> list[dict]:
     """Build all reference readers and return their paths/titles for validation."""
-    return ReferenceBuilder(dist, origin, content, routes).build()
+    return ReferenceBuilder(dist, origin, content, routes).build(additional_pages)

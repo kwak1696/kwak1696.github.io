@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from reference_pages import build_reference_pages, resource_registry
+from practice_pages import build_practice_page, course_practice_section
 
 ROOT = Path(__file__).parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -14,6 +15,7 @@ parser.add_argument("--origin", default="https://kwak1696.github.io/seobu-road-g
 args = parser.parse_args()
 DIST = args.output.resolve()
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+PRACTICE = json.loads((ROOT / "practice_notes.json").read_text(encoding="utf-8"))
 PLAN = json.loads((DIST / "assets/source/route-plan.json").read_text(encoding="utf-8"))
 ROUTES = {route["course"]: route for route in PLAN["routes"]}
 FILES = {"A": "index.html", "B": "b.html", "C": "c.html", "D": "d.html"}
@@ -127,6 +129,13 @@ def with_reference_navigation(page):
 
 
 for key, value in CONTENT.items():
-    (DIST / FILES[key]).write_text(with_reference_navigation(make_page(key, value)), encoding="utf-8")
-build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES)
+    page = with_reference_navigation(make_page(key, value))
+    practice = course_practice_section(key, PRACTICE)
+    if practice:
+        page = page.replace('<section id="learn"', practice + '<section id="learn"', 1)
+        page = page.replace('<a href="#learn">구간별 가이드</a>', '<a href="#practice">경험 기반 주의사항</a><a href="#learn">구간별 가이드</a>', 1)
+        page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/practice.css">', 1)
+    (DIST / FILES[key]).write_text(page, encoding="utf-8")
+practice_page = build_practice_page(DIST, ORIGIN, CONTENT, ROUTES, PRACTICE)
+build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES, additional_pages=[practice_page])
 print("Built course guides and reference detail pages.")
