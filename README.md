@@ -20,7 +20,7 @@ GitHub Pages hosting is used for project information and documentation, not to r
 
 ## Seobu driving course guide
 
-The independent Korean A-D driving study guide is available at <https://kwak1696.github.io/seobu-road-guide/>. Its four static pages include course maps, historical education video references, local roadview videos, sources and browser-local practice checklists. It does not represent the driving school or certify current lane, signal, speed, U-turn or stopping-point conditions.
+The independent Korean A-D driving study guide is available at <https://kwak1696.github.io/seobu-road-guide/>. Its four course pages include maps, historical education video references, local roadview videos, sources and browser-local practice checklists. The [reference library](https://kwak1696.github.io/seobu-road-guide/materials/) provides readable HTML versions of the full guide, video analyses, comments, maps, roadviews and evidence records. Original downloads are secondary links on the detail pages. It does not represent the driving school or certify current lane, signal, speed, U-turn or stopping-point conditions.
 
 Guide files are under `seobu-road-guide/`; the existing Stick World pages remain at the site root. Edit the guide content in `tools/seobu-road-guide/content.json`, then regenerate its HTML from the repository root:
 
@@ -29,3 +29,5 @@ python tools/seobu-road-guide/build_site.py --output seobu-road-guide --origin h
 ```
 
 The guide works under the project subpath using relative asset links. Media for this public copy removes unrelated browser chrome where needed; historical road imagery, attribution, route content and full video durations are preserved. Evidence and derivative metadata are in `seobu-road-guide/assets/source/`.
+
+`reference_pages.py` generates the library and detail pages from these retained sources without additional packages. Markdown source links are translated to published HTML pages and available media; unavailable local-only evidence is labeled instead of linking to a missing file. Reference text, navigation and original download links remain usable without JavaScript.

@@ -1,9 +1,11 @@
-"""Build four self-contained HTML routes with shared local assets; no dependencies."""
+"""Build the course guides and readable HTML reference pages; no dependencies."""
 import html
 import json
 import argparse
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from reference_pages import build_reference_pages, resource_registry
 
 ROOT = Path(__file__).parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -90,6 +92,41 @@ def make_page(course, c):
 <dialog class="image-dialog" aria-labelledby="dialog-caption"><div class="dialog-toolbar"><strong id="dialog-caption">코스도 확대</strong><button type="button" data-close-dialog aria-label="확대 이미지 닫기">닫기 ×</button></div><img class="dialog-image" alt="" src="assets/images/map-{course}.jpg"><p class="small-note">원본 해상도로 표시합니다. 바깥 영역을 누르거나 Esc로 닫을 수 있습니다.</p></dialog><div class="toast" role="status" aria-live="polite" hidden></div>
 </body></html>'''
 
+def with_reference_navigation(page):
+    registry = resource_registry(DIST)
+
+    def replace_anchor(match):
+        tag = match.group(0)
+        if "data-image=" in tag:
+            return tag
+        href = re.search(r'\bhref="([^"]+)"', tag)
+        if not href:
+            return tag
+        target = registry.get(html.unescape(href.group(1)))
+        if not target:
+            return tag
+        tag = tag[:href.start(1)] + e(target) + tag[href.end(1):]
+        tag = re.sub(r'\s+download(?:="[^"]*")?', "", tag)
+        tag = re.sub(r'\s+target="[^"]*"', "", tag)
+        tag = re.sub(r'\s+rel="[^"]*"', "", tag)
+        return tag
+
+    page = re.sub(r'<a\b[^>]*>', replace_anchor, page)
+    for old, new in {
+        "사진 포함 전체 PDF": "사진 포함 전체 가이드",
+        "사진 포함 13쪽 가이드 PDF": "사진 포함 통합 가이드",
+        "근거자료와 원본 다운로드": "근거자료 자세히 보기",
+        "자료 출처·편집 기록 대응표": "자료 출처·편집 기록",
+        "로드뷰 저장": "로드뷰 상세 보기",
+        "위의 저장 링크로 영상을 열 수 있습니다.": "로드뷰 상세페이지에서 영상을 열 수 있습니다.",
+    }.items():
+        page = page.replace(old, new)
+    page = page.replace('<a href="#checklist">연습 체크</a></nav>', '<a href="#checklist">연습 체크</a><a href="materials/">자료 모음</a></nav>')
+    page = page.replace('<div class="source-body"><ul>', '<div class="source-body"><p><a class="text-link" href="materials/">전체 자료 모음 보기</a></p><ul>')
+    return page
+
+
 for key, value in CONTENT.items():
-    (DIST / FILES[key]).write_text(make_page(key, value), encoding="utf-8")
-print("Built four course pages: " + ", ".join(FILES.values()))
+    (DIST / FILES[key]).write_text(with_reference_navigation(make_page(key, value)), encoding="utf-8")
+build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES)
+print("Built course guides and reference detail pages.")
