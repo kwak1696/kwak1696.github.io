@@ -36,14 +36,12 @@ def _steps(case: dict) -> str:
 
 def _report(case: dict) -> str:
     provided_on = str(case.get("reported_on", "")).replace("-", ".")
-    label = "사용자 경험" + (f" · {provided_on} 제공" if provided_on else "")
+    label = str(case.get("report_label", "사용자 경험")) + (f" · {provided_on} 제공" if provided_on else "")
     return '<div class="practice-report"><span class="practice-label">' + _e(label) + '</span><p>' + _e(case["report"]) + '</p></div>'
 
 
 def course_practice_section(course: str, data: dict) -> str:
-    """Return the visible, data-backed case for B/D; other courses get no section."""
-    if course not in ("B", "D"):
-        return ""
+    """Return a visible practice note for a course with authored case data."""
     case = next((item for item in data.get("cases", []) if item.get("course") == course), None)
     if case is None:
         return ""
@@ -51,8 +49,8 @@ def course_practice_section(course: str, data: dict) -> str:
     return (
         '<section id="practice" class="section-block practice-section">'
         '<div class="section-heading"><div><p class="eyebrow">PRACTICE THE DECISION</p>'
-        '<h2>실격 경험에서 정리한 주의사항</h2></div>'
-        '<p>경험 기록과 재발 방지 연습을 구분해 읽어주세요.</p></div>'
+        f'<h2>{_e(case.get("section_title", "실격 경험에서 정리한 주의사항"))}</h2></div>'
+        f'<p>{_e(case.get("section_description", "경험 기록과 재발 방지 연습을 구분해 읽어주세요."))}</p></div>'
         '<article class="practice-card"><header class="practice-card-head">'
         f'<p class="practice-location">{_e(case["location"])}</p><h3>{_e(case["title"])}</h3></header>'
         + _report(case)
@@ -71,7 +69,7 @@ def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, da
     builder = ReferenceBuilder(Path(dist), origin, content, routes)
     date = str(data.get("updated_on", "")).replace("-", ".")
     body = builder.section("experience-basis", "이 정리의 근거와 범위", f'<p>{_e(data["provenance"])}</p>')
-    toc = [("experience-basis", "경험 기록의 범위")]
+    toc = [("experience-basis", "경험·제안의 범위")]
     for case in data.get("cases", []):
         course = str(case["course"])
         anchor = _anchor(case)
@@ -85,13 +83,13 @@ def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, da
             fragment = quote(str(case.get("related_course_anchor", "")), safe="-_")
             case_body += f'<p class="practice-related"><a href="../{COURSE_FILES[course]}#{fragment}">{_e(course)} 코스의 해당 학습 구간 보기</a> · <a href="course-{course.lower()}-video.html">시간별 교육영상 분석</a></p>'
         body += builder.section(anchor, str(case["title"]), case_body)
-        toc.append((anchor, f"{course} 코스 경험과 대응"))
+        toc.append((anchor, f"{course} 코스 " + ("진출 순서" if case.get("report_label") == "사용자 제안" else "경험과 대응")))
     common = "".join(f'<div class="practice-common-item"><h3>{_e(item["title"])}</h3><p>{_e(item["body"])}</p></div>' for item in data.get("common", []))
-    body += builder.section("common-practice", "두 상황에 공통으로 적용할 연습", common)
+    body += builder.section("common-practice", "출발·회전에 공통으로 적용할 연습", common)
     toc.append(("common-practice", "공통으로 연습할 판단"))
     body += builder.section("instructor-checks", "교육차량에서 지도강사와 확인할 것", _list(data.get("instructor_checks", [])))
     toc.append(("instructor-checks", "지도강사와 확인"))
-    sources = '<p class="practice-source-note">아래는 공식 기준을 확인하는 자료입니다. 위의 사용자 경험을 독립적으로 입증하거나 실제 채점 사유를 확정하는 자료와는 구분합니다.</p>'
+    sources = '<p class="practice-source-note">아래는 공식 기준을 확인하는 자료입니다. 사용자 경험·제안과 구분하며, 사례를 독립적으로 입증하거나 실제 채점 사유를 확정하는 자료는 아닙니다.</p>'
     for source in data.get("sources", []):
         url = _url(source.get("url", ""))
         title = _e(source["title"])
@@ -102,7 +100,7 @@ def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, da
     slug = "practice-notes.html"
     page = builder.shell(slug, str(data["title"]), str(data["intro"]), body, toc, [], "실전 대응 정리")
     page = page.replace('<link rel="stylesheet" href="../assets/references.css">', '<link rel="stylesheet" href="../assets/references.css"><link rel="stylesheet" href="../assets/practice.css">')
-    page = page.replace('<span>원자료 분석 2026.11.19</span>', f'<span>경험 정리 기준 {_e(date)}</span>')
+    page = page.replace('<span>원자료 분석 2026.11.19</span>', f'<span>주의사항 정리 기준 {_e(date)}</span>')
     page = page.replace('<span>웹 정리 2026.11.29</span>', '<span>경험·연습 제안·공식 근거 구분</span>')
     (builder.out / slug).write_text(page, encoding="utf-8")
     return {"path": "materials/" + slug, "title": str(data["title"]), "description": str(data["intro"]), "group": "guide"}

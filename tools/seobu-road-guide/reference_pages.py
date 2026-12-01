@@ -411,18 +411,20 @@ class ReferenceBuilder:
             if name == "C-video-analysis.md":
                 body = '<aside class="reference-note"><strong>운양역 이후 과거 왼쪽 차로 변경의 현재 적용은 보류합니다.</strong><p>원문에 04:32 과거 영상 안내가 남아 있지만 공사 후 차로 연결이 달라졌다는 일반 이용자 제보가 있습니다. 현재 차로 연결과 유턴 보조표지를 현장에서 확인하기 전 해당 동작을 그대로 적용하지 않습니다. <a href="comment-review.html">변경 제보 검토</a>와 <a href="guide.html">통합 가이드</a>를 함께 읽습니다.</p></aside>' + body
             practice_courses = {
-                "detailed-guide.md": ("B", "D"),
+                "detailed-guide.md": ("B", "C", "D"),
                 "B-video-analysis.md": ("B",),
+                "C-video-analysis.md": ("C",),
                 "D-video-analysis.md": ("D",),
             }.get(name, ())
             if practice_courses:
                 labels = {
                     "B": "B 출발 직후 속도 관리 · 67km/h 경험과 대응",
+                    "C": "C 시작 진출 · 사람 확인과 좌측 접근 차량 양보 순서",
                     "D": "D ⑨ 좌회전 · 무리한 가속과 우회전 차량의 진로 겹침 대응",
                 }
                 links = "".join(f'<li><a href="practice-notes.html#case-{course.lower()}">{escape(labels[course])}</a></li>' for course in practice_courses)
-                introduction = '<p>아래 원문 분석과 별도로 제공된 사용자 경험을 바탕으로 정리한 실전 대응입니다. 경험 기록, 연습 제안, 공식 근거와 미확정 사항을 구분해 읽을 수 있습니다.</p>'
-                body = self.section("practice-update", "실격 경험에서 정리한 대응 함께 보기", '<div class="reference-note">' + introduction + '<ul>' + links + '</ul></div>') + body
+                introduction = '<p>아래 원문 분석과 별도로 제공된 사용자 경험·제안을 바탕으로 정리한 실전 주의사항입니다. 경험 기록, 연습 제안, 공식 근거와 미확정 사항을 구분해 읽을 수 있습니다.</p>'
+                body = self.section("practice-update", "출발·회전 실전 주의사항 함께 보기", '<div class="reference-note">' + introduction + '<ul>' + links + '</ul></div>') + body
                 toc.insert(0, ("practice-update", "실전 대응 함께 보기"))
             downloads = [(asset, "분석 원문 저장 (Markdown)")]
             if name == "detailed-guide.md":
@@ -456,8 +458,10 @@ class ReferenceBuilder:
             body = self.section("roadview-reference", f"{course} 로드뷰 보기", f'<div class="reference-video"><video controls playsinline preload="none" poster="../assets/images/hero-{course}.jpg" aria-label="{course} 코스 과거 거리뷰 참고 편집본"><source src="../{video}" type="video/mp4">이 브라우저는 동영상을 지원하지 않습니다. 아래 원본 파일 저장 링크를 이용해주세요.</video></div><p><strong>재생 길이 {escape(c["roadview"])}</strong> · {escape(c["roadviewNote"])}</p>')
             body += self.section("read-roadview", "영상에서 확인할 것", f'<p>{escape(c["memory"])}</p><p>{escape(c["notice"])}</p><ul><li>도로 외형과 접근·회전·출구를 연결해 봅니다.</li><li>생략 표시가 있는 회전은 교육영상의 해당 장면을 함께 확인합니다.</li><li>거리뷰 차량 위치·촬영 당시 신호 색은 시험차의 지정 차로·현재 신호를 입증하지 않습니다.</li><li>2026.11.19는 자료 제작·확인일입니다. 화면 속 도로는 2024–2025년 거리뷰이며, 영상 재생 길이는 실제 시험 소요시간이 아닙니다.</li></ul>')
             links = f'<p><a href="../{COURSE_FILES[course]}">{course} 구간별 가이드</a> · <a href="course-{lower}-video.html">시간별 교육영상 분석</a> · <a href="web-video-records.html">웹 영상 변환 기록</a></p>'
-            if course in "BD":
-                links += f'<p><a href="practice-notes.html#case-{lower}">{course} 경험 기반 주의사항과 대응</a> · 2026.11.29 제공된 사용자 경험을 별도로 정리했습니다.</p>'
+            if course in "BCD":
+                label = "시작 진출 순서와 주의사항" if course == "C" else "경험 기반 주의사항과 대응"
+                provenance = "2026.12.01 제공된 사용자 제안" if course == "C" else "2026.11.29 제공된 사용자 경험"
+                links += f'<p><a href="practice-notes.html#case-{lower}">{course} {label}</a> · {provenance}을 별도로 정리했습니다.</p>'
             if course in "CD":
                 links += f'<p><a href="{lower}-edit-records.html">{course} 편집 검증 기록</a> · <a href="{lower}-roadview-events.html">{course} 촬영 이벤트</a></p>'
             if course == "D":

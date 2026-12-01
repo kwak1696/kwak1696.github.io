@@ -132,8 +132,10 @@ for key, value in CONTENT.items():
     page = with_reference_navigation(make_page(key, value))
     practice = course_practice_section(key, PRACTICE)
     if practice:
+        practice_note = next(case for case in PRACTICE["cases"] if case["course"] == key)
+        practice_label = e(practice_note.get("nav_label", "경험 기반 주의사항"))
         page = page.replace('<section id="learn"', practice + '<section id="learn"', 1)
-        page = page.replace('<a href="#learn">구간별 가이드</a>', '<a href="#practice">경험 기반 주의사항</a><a href="#learn">구간별 가이드</a>', 1)
+        page = page.replace('<a href="#learn">구간별 가이드</a>', f'<a href="#practice">{practice_label}</a><a href="#learn">구간별 가이드</a>', 1)
         page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/practice.css">', 1)
     (DIST / FILES[key]).write_text(page, encoding="utf-8")
 practice_page = build_practice_page(DIST, ORIGIN, CONTENT, ROUTES, PRACTICE)
