@@ -42,26 +42,32 @@ def _report(case: dict) -> str:
 
 def course_practice_section(course: str, data: dict) -> str:
     """Return a visible practice note for a course with authored case data."""
-    case = next((item for item in data.get("cases", []) if item.get("course") == course), None)
-    if case is None:
+    cases = [item for item in data.get("cases", []) if item.get("course") == course]
+    if not cases:
         return ""
-    target = "materials/practice-notes.html#" + _anchor(case)
-    return (
+    first = cases[0]
+    header = (
         '<section id="practice" class="section-block practice-section">'
         '<div class="section-heading"><div><p class="eyebrow">PRACTICE THE DECISION</p>'
-        f'<h2>{_e(case.get("section_title", "실격 경험에서 정리한 주의사항"))}</h2></div>'
-        f'<p>{_e(case.get("section_description", "경험 기록과 재발 방지 연습을 구분해 읽어주세요."))}</p></div>'
-        '<article class="practice-card"><header class="practice-card-head">'
-        f'<p class="practice-location">{_e(case["location"])}</p><h3>{_e(case["title"])}</h3></header>'
-        + _report(case)
-        + '<div class="practice-memory"><span>다음 주행에서 떠올릴 순서</span>'
-        f'<p>{_e(case["mnemonic"])}</p></div>'
-        + _steps(case)
-        + '<div class="practice-unknown"><strong>아직 확인하지 못한 내용</strong>'
-        + _list(case.get("unknowns", [])) + '</div>'
-        f'<a class="text-link practice-detail-link" href="{_e(target)}">피할 행동과 연습 체크 자세히 보기</a>'
-        '</article></section>'
+        f'<h2>{_e(first.get("section_title", "실격 경험에서 정리한 주의사항"))}</h2></div>'
+        f'<p>{_e(first.get("section_description", "경험 기록과 재발 방지 연습을 구분해 읽어주세요."))}</p></div>'
     )
+    cards = []
+    for case in cases:
+        target = "materials/practice-notes.html#" + _anchor(case)
+        cards.append(
+            f'<article class="practice-card" id="practice-{_anchor(case)}"><header class="practice-card-head">'
+            f'<p class="practice-location">{_e(case["location"])}</p><h3>{_e(case["title"])}</h3></header>'
+            + _report(case)
+            + '<div class="practice-memory"><span>다음 주행에서 떠올릴 순서</span>'
+            f'<p>{_e(case["mnemonic"])}</p></div>'
+            + _steps(case)
+            + '<div class="practice-unknown"><strong>아직 확인하지 못한 내용</strong>'
+            + _list(case.get("unknowns", [])) + '</div>'
+            f'<a class="text-link practice-detail-link" href="{_e(target)}">피할 행동과 연습 체크 자세히 보기</a>'
+            '</article>'
+        )
+    return header + ''.join(cards) + '</section>'
 
 
 def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, data: dict) -> dict:
@@ -83,7 +89,8 @@ def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, da
             fragment = quote(str(case.get("related_course_anchor", "")), safe="-_")
             case_body += f'<p class="practice-related"><a href="../{COURSE_FILES[course]}#{fragment}">{_e(course)} 코스의 해당 학습 구간 보기</a> · <a href="course-{course.lower()}-video.html">시간별 교육영상 분석</a></p>'
         body += builder.section(anchor, str(case["title"]), case_body)
-        toc.append((anchor, f"{course} 코스 " + ("진출 순서" if case.get("report_label") == "사용자 제안" else "경험과 대응")))
+        default_label = f"{course} 코스 " + ("진출 순서" if case.get("report_label") == "사용자 제안" else "경험과 대응")
+        toc.append((anchor, str(case.get("toc_label", default_label))))
     common = "".join(f'<div class="practice-common-item"><h3>{_e(item["title"])}</h3><p>{_e(item["body"])}</p></div>' for item in data.get("common", []))
     body += builder.section("common-practice", "출발·회전에 공통으로 적용할 연습", common)
     toc.append(("common-practice", "공통으로 연습할 판단"))

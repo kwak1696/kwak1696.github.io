@@ -1,5 +1,6 @@
 /* Data-backed practice notes share the guide and reference reader layouts. */
 .practice-card { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.practice-card + .practice-card { margin-top: 24px; }
 .practice-card-head h3 { margin: 7px 0 0; color: var(--ink); font-size: 1.4rem; line-height: 1.55; letter-spacing: -.045em; }
 .practice-location { margin: 0; color: #52647d; font-size: 1rem; line-height: 1.8; }
 .practice-report { margin-top: 20px; padding: 17px 20px; border-left: 3px solid #8799b3; border-radius: 0 9px 9px 0; background: #f3f6fa; }

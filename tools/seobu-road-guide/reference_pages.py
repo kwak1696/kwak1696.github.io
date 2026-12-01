@@ -428,6 +428,8 @@ class ReferenceBuilder:
                     "D": "D ⑨ 좌회전 · 무리한 가속과 우회전 차량의 진로 겹침 대응",
                 }
                 links = "".join(f'<li><a href="practice-notes.html#case-{course.lower()}">{escape(labels[course])}</a></li>' for course in practice_courses)
+                if "C" in practice_courses:
+                    links += '<li><a href="practice-notes.html#case-c-uturn">C 유턴 · 중앙선 침범 피드백과 회전 경로 확인</a></li>'
                 introduction = '<p>아래 원문 분석과 별도로 제공된 사용자 경험·제안을 바탕으로 정리한 실전 주의사항입니다. 경험 기록, 연습 제안, 공식 근거와 미확정 사항을 구분해 읽을 수 있습니다.</p>'
                 body = self.section("practice-update", "출발·회전 실전 주의사항 함께 보기", '<div class="reference-note">' + introduction + '<ul>' + links + '</ul></div>') + body
                 toc.insert(0, ("practice-update", "실전 대응 함께 보기"))
@@ -468,6 +470,8 @@ class ReferenceBuilder:
                 label = "시작 진출 순서와 주의사항" if course == "C" else "경험 기반 주의사항과 대응"
                 provenance = "2026.12.01 제공된 사용자 제안" if course == "C" else "2026.11.29 제공된 사용자 경험"
                 links += f'<p><a href="practice-notes.html#case-{lower}">{course} {label}</a> · {provenance}을 별도로 정리했습니다.</p>'
+            if course == "C":
+                links += '<p><a href="practice-notes.html#case-c-uturn">유턴 중 중앙선 침범 피드백과 주의사항</a> · 2026.12.01 제공된 사용자 피드백을 별도로 정리했습니다.</p>'
             if course in "CD":
                 links += f'<p><a href="{lower}-edit-records.html">{course} 편집 검증 기록</a> · <a href="{lower}-roadview-events.html">{course} 촬영 이벤트</a></p>'
             if course == "D":
