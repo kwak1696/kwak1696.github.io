@@ -410,6 +410,20 @@ class ReferenceBuilder:
                 body = '<aside class="reference-note"><strong>원문에 남은 교량 번호는 후속 대조와 함께 읽습니다.</strong><p>B 04:42와 D 05:08은 같은 곡면 고층건물 옆 교차로에 서로 다른 교량 번호를 붙였습니다. 아래 원문의 당시 판독은 기록으로 보존하며 현재 공식 명칭이나 서로 다른 경로의 확정으로 사용하지 않습니다. <a href="guide.html#bridge-compare">후속 자막 비교와 통합 가이드</a>를 우선 확인합니다.</p></aside>' + body
             if name == "C-video-analysis.md":
                 body = '<aside class="reference-note"><strong>운양역 이후 과거 왼쪽 차로 변경의 현재 적용은 보류합니다.</strong><p>원문에 04:32 과거 영상 안내가 남아 있지만 공사 후 차로 연결이 달라졌다는 일반 이용자 제보가 있습니다. 현재 차로 연결과 유턴 보조표지를 현장에서 확인하기 전 해당 동작을 그대로 적용하지 않습니다. <a href="comment-review.html">변경 제보 검토</a>와 <a href="guide.html">통합 가이드</a>를 함께 읽습니다.</p></aside>' + body
+            practice_courses = {
+                "detailed-guide.md": ("B", "D"),
+                "B-video-analysis.md": ("B",),
+                "D-video-analysis.md": ("D",),
+            }.get(name, ())
+            if practice_courses:
+                labels = {
+                    "B": "B 출발 직후 속도 관리 · 67km/h 경험과 대응",
+                    "D": "D ⑨ 좌회전 · 무리한 가속과 우회전 차량의 진로 겹침 대응",
+                }
+                links = "".join(f'<li><a href="practice-notes.html#case-{course.lower()}">{escape(labels[course])}</a></li>' for course in practice_courses)
+                introduction = '<p>아래 원문 분석과 별도로 제공된 사용자 경험을 바탕으로 정리한 실전 대응입니다. 경험 기록, 연습 제안, 공식 근거와 미확정 사항을 구분해 읽을 수 있습니다.</p>'
+                body = self.section("practice-update", "실격 경험에서 정리한 대응 함께 보기", '<div class="reference-note">' + introduction + '<ul>' + links + '</ul></div>') + body
+                toc.insert(0, ("practice-update", "실전 대응 함께 보기"))
             downloads = [(asset, "분석 원문 저장 (Markdown)")]
             if name == "detailed-guide.md":
                 appendix, append_toc = self.guide_appendix()
