@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from reference_pages import build_reference_pages, resource_registry
 from practice_pages import build_practice_page, course_practice_section
+from lane_pages import build_lane_page, course_lane_section
 
 ROOT = Path(__file__).parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -16,6 +17,7 @@ args = parser.parse_args()
 DIST = args.output.resolve()
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 PRACTICE = json.loads((ROOT / "practice_notes.json").read_text(encoding="utf-8"))
+LANES = json.loads((ROOT / "lane_points.json").read_text(encoding="utf-8"))
 PLAN = json.loads((DIST / "assets/source/route-plan.json").read_text(encoding="utf-8"))
 ROUTES = {route["course"]: route for route in PLAN["routes"]}
 FILES = {"A": "index.html", "B": "b.html", "C": "c.html", "D": "d.html"}
@@ -137,7 +139,14 @@ for key, value in CONTENT.items():
         page = page.replace('<section id="learn"', practice + '<section id="learn"', 1)
         page = page.replace('<a href="#learn">구간별 가이드</a>', f'<a href="#practice">{practice_label}</a><a href="#learn">구간별 가이드</a>', 1)
         page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/practice.css">', 1)
+    lanes = course_lane_section(key, LANES)
+    if lanes:
+        page = page.replace('<section id="learn"', lanes + '<section id="learn"', 1)
+        page = page.replace('<a href="#learn">구간별 가이드</a>', '<a href="#lane-changes">차로 준비 포인트</a><a href="#learn">구간별 가이드</a>', 1)
+        page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/lanes.css">', 1)
+        page = page.replace('<script src="assets/app.js" defer></script>', '<script src="assets/app.js" defer></script><script src="assets/lanes.js" defer></script>', 1)
     (DIST / FILES[key]).write_text(page, encoding="utf-8")
 practice_page = build_practice_page(DIST, ORIGIN, CONTENT, ROUTES, PRACTICE)
-build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES, additional_pages=[practice_page])
+lane_page = build_lane_page(DIST, ORIGIN, CONTENT, ROUTES, LANES)
+build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES, additional_pages=[practice_page, lane_page])
 print("Built course guides and reference detail pages.")

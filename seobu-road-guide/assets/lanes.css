@@ -1,0 +1,54 @@
+/* Observed landmarks and historical instructions retain separate visual labels. */
+.lane-intro { margin: 0 0 20px; color: #5b6f89; font-size: 1rem; line-height: 1.85; }
+.lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lane-card { min-width: 0; overflow: hidden; padding: 23px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.lane-card-head h3 { margin: 9px 0 0; color: var(--ink); font-size: 1.2rem; line-height: 1.6; letter-spacing: -.035em; }
+.lane-landmark { margin: 7px 0 0; color: #526983; font-size: 1rem; line-height: 1.8; }
+.lane-state { display: inline-flex; padding: 4px 9px; border-radius: 6px; color: #38608d; background: #edf3fb; font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.lane-state-hold { border-color: #d5b97e; }
+.lane-state-hold .lane-state { color: #79541c; background: #fff3dc; }
+.lane-state-unmatched .lane-state { color: #64748b; background: #f0f3f7; }
+.lane-image { margin: 18px 0; }
+.lane-image img { width: 100%; height: auto; border: 1px solid #dde5ef; border-radius: 9px; }
+.lane-image figcaption { margin-top: 7px; color: #687c94; font-size: .875rem; line-height: 1.7; }
+.lane-action, .lane-evidence, .lane-observation { margin-top: 17px; }
+.lane-action > strong, .lane-evidence > strong, .lane-observation > strong { display: block; color: #34516f; font-size: .875rem; line-height: 1.7; }
+.lane-action p, .lane-evidence p, .lane-observation p { margin: 5px 0 0; color: #485f79; font-size: 1rem; line-height: 1.9; }
+.lane-action { padding: 15px 17px; border-radius: 9px; background: rgba(var(--accent-rgb), .055); }
+.lane-uncertainty { margin-top: 16px; color: #667a91; font-size: 1rem; line-height: 1.85; }
+.lane-uncertainty > strong { display: block; margin-bottom: 4px; color: #526881; font-size: .875rem; }
+.lane-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 20px; }
+.lane-time-button { min-height: 44px; padding: 10px 14px; border: 1px solid rgba(var(--accent-rgb), .25); border-radius: 9px; color: var(--accent); background: #fff; font-size: .875rem; font-weight: 700; }
+.lane-time-button:hover { background: rgba(var(--accent-rgb), .07); }
+.lane-education-link, .lane-back a { color: var(--accent); font-size: .875rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.lane-limitations { margin-top: 22px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 10px; background: #f6f8fc; font-size: 1rem; line-height: 1.85; }
+.lane-limitations summary { color: #455d79; font-weight: 700; cursor: pointer; }
+.lane-limitations h3 { margin: 0; font-size: 1.05rem; }
+.lane-list { margin: 12px 0 0; padding-left: 22px; color: #526781; font-size: 1rem; line-height: 1.9; }
+.lane-list > li + li { margin-top: 7px; }
+.lane-video { margin: 23px 0; }
+.lane-video video { width: 100%; border-radius: 10px; background: #172b43; scroll-margin-top: 120px; }
+.lane-dates { color: #637a94; font-size: .875rem; line-height: 1.7; }
+.lane-back { margin-top: 23px; }
+.lane-source + .lane-source { margin-top: 22px; }
+.lane-status { position: fixed; z-index: 90; left: 50%; bottom: 22px; width: max-content; max-width: calc(100% - 36px); transform: translateX(-50%); padding: 13px 18px; border-radius: 9px; color: #fff; background: #243e5d; font-size: .9375rem; line-height: 1.7; box-shadow: 0 6px 25px #102b4430; }
+.reference-article .lane-grid { grid-template-columns: 1fr; }
+.reference-article .lane-card-head h3 { margin-top: 9px; }
+.reference-article .lane-action p, .reference-article .lane-evidence p, .reference-article .lane-observation p { margin-top: 5px; }
+.reference-article .lane-image { margin: 18px 0; }
+@media (max-width: 800px) { .lane-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .lane-card { padding: 20px 17px; border-radius: 12px; }
+  .lane-actions { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .lane-action { padding: 14px; }
+  .lane-limitations { padding: 16px; }
+}
+@media print {
+  .lane-grid { display: block; }
+  .lane-card { margin-bottom: 14px; padding: 15px; border-radius: 0; break-inside: avoid; }
+  .lane-card-head h3 { font-size: 12pt; }
+  .lane-image { max-width: 420px; }
+  .lane-landmark, .lane-action p, .lane-evidence p, .lane-observation p, .lane-uncertainty, .lane-list { font-size: 10pt; line-height: 1.65; }
+  .lane-actions, .lane-video, .lane-status, .lane-back { display: none !important; }
+  .lane-limitations { break-inside: avoid; padding: 12px; border-radius: 0; }
+}
