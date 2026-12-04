@@ -407,6 +407,10 @@ class ReferenceBuilder:
             asset = "assets/source/" + name
             body, toc = self.markdown(asset)
             if name == "detailed-guide.md" or re.fullmatch(r"[ABCD]-video-analysis\.md", name):
+                start_note = '<p>승차 후 시동을 거는 단계부터 찾는다면 <a href="automatic-start.html">2종 자동 시동·출발·종료 순서</a>를 먼저 읽습니다. 아래 영상의 출발 방향지시등과 첫 교차로 회전은 그다음 단계입니다.</p>'
+                body = self.section("automatic-start", "시동 전 준비부터 확인하기", start_note) + body
+                toc.insert(0, ("automatic-start", "2종 자동 시동·출발"))
+            if name == "detailed-guide.md" or re.fullmatch(r"[ABCD]-video-analysis\.md", name):
                 lane_target = "lane-changes.html" if name == "detailed-guide.md" else f"lane-changes.html#course-{name[0].lower()}"
                 lane_note = '<p>네이버 거리뷰 편집본의 관찰 장면과 아래 과거 교육영상의 차로 안내를 서로 다른 재생시간으로 연결했습니다. <a href="' + lane_target + '">거리뷰 차로 준비 포인트 보기</a></p>'
                 body = self.section("lane-reference", "차로 변경을 준비할 표식 찾아보기", lane_note) + body
@@ -465,6 +469,7 @@ class ReferenceBuilder:
             body = self.section("roadview-reference", f"{course} 로드뷰 보기", f'<div class="reference-video"><video controls playsinline preload="none" poster="../assets/images/hero-{course}.jpg" aria-label="{course} 코스 과거 거리뷰 참고 편집본"><source src="../{video}" type="video/mp4">이 브라우저는 동영상을 지원하지 않습니다. 아래 원본 파일 저장 링크를 이용해주세요.</video></div><p><strong>재생 길이 {escape(c["roadview"])}</strong> · {escape(c["roadviewNote"])}</p>')
             body += self.section("read-roadview", "영상에서 확인할 것", f'<p>{escape(c["memory"])}</p><p>{escape(c["notice"])}</p><ul><li>도로 외형과 접근·회전·출구를 연결해 봅니다.</li><li>생략 표시가 있는 회전은 교육영상의 해당 장면을 함께 확인합니다.</li><li>거리뷰 차량 위치·촬영 당시 신호 색은 시험차의 지정 차로·현재 신호를 입증하지 않습니다.</li><li>2026.11.19는 자료 제작·확인일입니다. 화면 속 도로는 2024–2025년 거리뷰이며, 영상 재생 길이는 실제 시험 소요시간이 아닙니다.</li></ul>')
             links = f'<p><a href="../{COURSE_FILES[course]}">{course} 구간별 가이드</a> · <a href="course-{lower}-video.html">시간별 교육영상 분석</a> · <a href="web-video-records.html">웹 영상 변환 기록</a></p>'
+            links += '<p><a href="automatic-start.html">2종 자동 시동 전 준비·시동·출발·종료 순서</a></p>'
             links += f'<p><a href="lane-changes.html#course-{lower}">{course} 거리뷰 장면과 차로 준비 포인트</a> · 거리뷰와 교육영상의 시간은 별도로 표시했습니다.</p>'
             if course in "BCD":
                 label = "시작 진출 순서와 주의사항" if course == "C" else "경험 기반 주의사항과 대응"

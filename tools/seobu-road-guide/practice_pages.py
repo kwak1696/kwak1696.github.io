@@ -75,6 +75,7 @@ def build_practice_page(dist: Path, origin: str, content: dict, routes: dict, da
     builder = ReferenceBuilder(Path(dist), origin, content, routes)
     date = str(data.get("updated_on", "")).replace("-", ".")
     body = builder.section("experience-basis", "이 정리의 근거와 범위", f'<p>{_e(data["provenance"])}</p>')
+    body += '<p class="reference-note">시동 전 준비부터 찾고 있다면 <a href="automatic-start.html">2종 자동 시동·출발·종료 순서</a>를 먼저 확인합니다. 아래 코스별 경험과 제안은 출발 이후의 상황을 함께 연습하는 자료입니다.</p>'
     toc = [("experience-basis", "경험·제안의 범위")]
     for case in data.get("cases", []):
         course = str(case["course"])

@@ -1,0 +1,53 @@
+/* Common automatic-car preparation cards and the full procedure reader. */
+.auto-course-card { padding: 25px 28px; border: 1px solid #dce5ef; border-radius: 16px; background: #fff; }
+.auto-course-copy h3 { margin: 0; color: #253f5f; font-size: 1.25rem; line-height: 1.6; font-weight: 800; }
+.auto-course-copy p { margin: 9px 0 0; color: #526982; font-size: 1rem; line-height: 1.85; }
+.auto-jump-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.auto-jump-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 14px; border: 1px solid rgba(var(--accent-rgb), .2); border-radius: 8px; background: rgba(var(--accent-rgb), .05); color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1.65; text-decoration: none; }
+.auto-jump-links a:hover { background: rgba(var(--accent-rgb), .1); border-color: rgba(var(--accent-rgb), .4); }
+.auto-course-scope { margin: 15px 0 0; color: #61748c; font-size: 1rem; line-height: 1.85; }
+.auto-detail-link { display: inline-block; margin-top: 16px; font-size: 1rem; line-height: 1.8; }
+.auto-scope { margin: 25px 0 0; padding: 19px 22px; border: 1px solid #dbe5f1; border-left: 3px solid #8299b8; border-radius: 0 11px 11px 0; background: #f0f5fb; }
+.auto-scope strong { color: #405a79; font-size: 1rem; line-height: 1.7; }
+.auto-scope p { margin: 7px 0 0; color: #536c87; font-size: 1rem; line-height: 1.85; }
+.reference-article .auto-sequence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: auto-sequence; }
+.auto-sequence > li { position: relative; min-width: 0; margin: 0; padding: 13px 14px 13px 45px; border: 1px solid #dbe5f1; border-radius: 9px; background: #f5f8fd; color: #314d70; font-size: 1rem; line-height: 1.75; counter-increment: auto-sequence; }
+.auto-sequence > li::before { content: counter(auto-sequence); position: absolute; left: 13px; top: 16px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #2563eb; background: #e4edfc; font-size: .875rem; font-weight: 750; line-height: 1; }
+.auto-section-intro { color: #526a85; font-size: 1rem; line-height: 1.85; }
+.reference-article .auto-steps { display: grid; gap: 13px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: auto-step; }
+.auto-steps > li { position: relative; min-width: 0; margin: 0; padding: 20px 20px 21px 54px; border: 1px solid #e0e7f0; border-radius: 11px; background: #fcfdff; counter-increment: auto-step; }
+.auto-steps > li::before { content: counter(auto-step); position: absolute; left: 18px; top: 23px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #2563eb; background: #eaf0fc; font-size: .875rem; font-weight: 750; line-height: 1; }
+.reference-article .auto-steps h3 { margin: 0; color: #2c4564; font-size: 1.0625rem; line-height: 1.7; font-weight: 750; }
+.reference-article .auto-steps p { margin: 8px 0 0; color: #4f6680; font-size: 1rem; line-height: 1.9; }
+.auto-note { margin-top: 18px; padding: 17px 19px; border: 1px solid #e0e6ee; border-radius: 10px; background: #f7f9fc; color: #536a84; font-size: 1rem; line-height: 1.85; }
+.auto-note strong { display: block; color: #405977; font-size: 1rem; }
+.reference-article .auto-note ul { margin: 8px 0 0; padding-left: 21px; font-size: 1rem; line-height: 1.85; }
+.auto-note li + li { margin-top: 7px; }
+.reference-article .auto-checks { margin: 16px 0 0; padding-left: 23px; color: #435c79; font-size: 1rem; line-height: 1.9; }
+.auto-checks li + li { margin-top: 10px; }
+.auto-source { padding: 20px 0 0; border-top: 1px solid #dfe7f0; }
+.auto-source + .auto-source { margin-top: 21px; }
+.reference-article .auto-source h3 { margin-top: 0; font-size: 1rem; line-height: 1.8; }
+.reference-article .auto-source p { margin-top: 8px; color: #556d87; font-size: 1rem; line-height: 1.85; }
+@media (max-width: 620px) {
+  .auto-course-card { padding: 21px 18px; border-radius: 13px; }
+  .auto-course-copy h3 { font-size: 1.1875rem; }
+  .auto-jump-links { display: grid; grid-template-columns: 1fr; }
+  .auto-jump-links a { justify-content: flex-start; padding: 10px 13px; }
+  .auto-scope { padding: 17px; }
+  .reference-article .auto-sequence { grid-template-columns: 1fr; }
+  .auto-steps > li { padding: 18px 15px 19px 46px; }
+  .auto-steps > li::before { top: 20px; left: 13px; }
+  .auto-note { padding: 16px; }
+}
+@media print {
+  .auto-course-card, .auto-scope, .auto-note { border-radius: 0; padding: 12px; break-inside: avoid; }
+  .auto-jump-links, .auto-detail-link { display: none; }
+  .reference-article .auto-sequence { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .auto-sequence > li { border-radius: 0; padding: 10px 11px 10px 38px; break-inside: avoid; }
+  .auto-sequence > li::before { left: 10px; top: 12px; width: 19px; height: 19px; }
+  .reference-article .auto-steps { display: block; }
+  .auto-steps > li { margin-bottom: 10px; padding: 12px 12px 13px 42px; border-radius: 0; break-inside: avoid; }
+  .auto-steps > li::before { top: 14px; left: 12px; width: 21px; height: 21px; }
+  .auto-course-copy p, .auto-course-scope, .auto-scope p, .auto-sequence > li, .auto-section-intro, .reference-article .auto-steps h3, .reference-article .auto-steps p, .auto-note, .reference-article .auto-note ul, .reference-article .auto-checks, .reference-article .auto-source h3, .reference-article .auto-source p { font-size: 10pt; line-height: 1.65; }
+}

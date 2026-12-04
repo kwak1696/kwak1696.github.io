@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from reference_pages import build_reference_pages, resource_registry
 from practice_pages import build_practice_page, course_practice_section
 from lane_pages import build_lane_page, course_lane_section
+from automatic_pages import build_automatic_page, course_automatic_section
 
 ROOT = Path(__file__).parent
 parser = argparse.ArgumentParser(description=__doc__)
@@ -18,6 +19,7 @@ DIST = args.output.resolve()
 CONTENT = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
 PRACTICE = json.loads((ROOT / "practice_notes.json").read_text(encoding="utf-8"))
 LANES = json.loads((ROOT / "lane_points.json").read_text(encoding="utf-8"))
+AUTOMATIC = json.loads((ROOT / "automatic_start.json").read_text(encoding="utf-8"))
 PLAN = json.loads((DIST / "assets/source/route-plan.json").read_text(encoding="utf-8"))
 ROUTES = {route["course"]: route for route in PLAN["routes"]}
 FILES = {"A": "index.html", "B": "b.html", "C": "c.html", "D": "d.html"}
@@ -132,6 +134,10 @@ def with_reference_navigation(page):
 
 for key, value in CONTENT.items():
     page = with_reference_navigation(make_page(key, value))
+    automatic = course_automatic_section(key, AUTOMATIC)
+    page = page.replace('<section id="route"', automatic + '<section id="route"', 1)
+    page = page.replace('<a href="#route">경로 한눈에</a>', '<a href="#before-start">시동·출발</a><a href="#route">경로 한눈에</a>', 1)
+    page = page.replace('<link rel="stylesheet" href="assets/styles.css">', '<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="assets/automatic.css">', 1)
     practice = course_practice_section(key, PRACTICE)
     if practice:
         practice_note = next(case for case in PRACTICE["cases"] if case["course"] == key)
@@ -148,5 +154,6 @@ for key, value in CONTENT.items():
     (DIST / FILES[key]).write_text(page, encoding="utf-8")
 practice_page = build_practice_page(DIST, ORIGIN, CONTENT, ROUTES, PRACTICE)
 lane_page = build_lane_page(DIST, ORIGIN, CONTENT, ROUTES, LANES)
-build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES, additional_pages=[practice_page, lane_page])
+automatic_page = build_automatic_page(DIST, ORIGIN, CONTENT, ROUTES, AUTOMATIC)
+build_reference_pages(DIST, ORIGIN, CONTENT, ROUTES, additional_pages=[automatic_page, practice_page, lane_page])
 print("Built course guides and reference detail pages.")
